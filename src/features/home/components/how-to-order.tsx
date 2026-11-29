@@ -13,32 +13,39 @@ const STEPS = [
 /** A real sequence, so the numbering carries meaning. */
 export function HowToOrder() {
   return (
-    <section className="border-t border-border py-16 md:py-24" aria-labelledby="steps-title">
-      <h2 id="steps-title" className="font-display text-3xl font-medium tracking-tight md:text-5xl">
-        Empat langkah, selesai.
-      </h2>
-      <ol className="mt-12 grid gap-10 md:grid-cols-4 md:gap-8">
-        {STEPS.map((step, index) => (
-          <li key={step.title}>
-            <Reveal index={index}>
-              <div
-                className="draw h-0.5 bg-foreground"
-                style={{ '--i': index } as React.CSSProperties}
-              />
-              <div className="pt-5">
-                <span
-                  aria-hidden
-                  className="font-display text-5xl leading-none font-medium tracking-tight tabular-nums"
-                >
-                  {index + 1}
-                </span>
-                <h3 className="mt-6 text-lg font-semibold">{step.title}</h3>
-                <p className="mt-2 text-muted-foreground">{step.body}</p>
-              </div>
-            </Reveal>
-          </li>
-        ))}
-      </ol>
+    <section className="py-12 md:py-16" aria-labelledby="steps-title">
+      <div className="rounded-2xl bg-primary px-6 py-12 text-primary-foreground sm:px-10 md:py-14">
+        <p className="text-xs font-semibold tracking-widest text-gold uppercase">
+          Cara Mudah Reservasi di The Nail Palace
+        </p>
+        <h2
+          id="steps-title"
+          className="mt-2 font-display text-3xl font-bold tracking-tight md:text-4xl"
+        >
+          4 Langkah Cantik Tanpa Khawatir Jadwal Bentrok
+        </h2>
+
+        <ol className="mt-10 grid gap-8 md:grid-cols-4 md:gap-6">
+          {STEPS.map((step, index) => (
+            <li key={step.title}>
+              <Reveal index={index}>
+                <div className="flex items-start gap-3">
+                  <span
+                    aria-hidden
+                    className="font-display text-2xl leading-none font-bold text-gold tabular-nums"
+                  >
+                    0{index + 1}
+                  </span>
+                  <div>
+                    <h3 className="text-base font-semibold">{step.title}</h3>
+                    <p className="mt-1.5 text-sm text-primary-foreground/80">{step.body}</p>
+                  </div>
+                </div>
+              </Reveal>
+            </li>
+          ))}
+        </ol>
+      </div>
     </section>
   )
 }

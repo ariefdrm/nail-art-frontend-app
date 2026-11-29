@@ -24,34 +24,54 @@ export function BookingResult({ booking, isCancelling, isBlocked, onCancel }: Bo
   return (
     <section
       aria-labelledby="result-title"
-      className="space-y-6 rounded-lg border border-border p-5"
+      className="space-y-5 rounded-2xl border border-border bg-card p-6 sm:p-8"
     >
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <h2 id="result-title" className="sr-only">
-          Hasil pencarian
-        </h2>
-        <StatusBadge status={booking.status} />
-        <BookingCode code={booking.booking_code} className="text-lg font-medium" />
-      </div>
-
-      <div>
-        <p className="text-lg font-semibold">{booking.service.name}</p>
-        <p className="tabular-nums">
-          {formatDate(booking.start_at)}, {formatTime(booking.start_at)} -{' '}
-          {formatTime(booking.end_at)} WIB
-        </p>
-      </div>
-
-      <dl className="grid grid-cols-2 gap-4 text-sm">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border pb-4">
         <div>
-          <dt className="text-muted-foreground">Artist</dt>
-          <dd className="font-medium">{booking.artist.name}</dd>
+          <h2
+            id="result-title"
+            className="text-xs font-semibold tracking-wider text-muted-foreground uppercase"
+          >
+            Kode Reservasi
+          </h2>
+          <BookingCode
+            code={booking.booking_code}
+            className="mt-1 block text-2xl font-bold text-primary"
+          />
         </div>
-        <div>
-          <dt className="text-muted-foreground">Harga</dt>
-          <dd className="font-medium tabular-nums">{formatRupiah(booking.total_price)}</dd>
+        <StatusBadge status={booking.status} />
+      </div>
+
+      <dl className="divide-y divide-border text-sm">
+        <div className="flex items-center justify-between gap-4 py-3">
+          <dt className="text-muted-foreground">Layanan terpilih</dt>
+          <dd className="text-right font-semibold text-foreground">{booking.service.name}</dd>
+        </div>
+        <div className="flex items-center justify-between gap-4 py-3">
+          <dt className="text-muted-foreground">Tanggal &amp; jam kunjungan</dt>
+          <dd className="text-right font-semibold text-foreground tabular-nums">
+            {formatDate(booking.start_at)}, {formatTime(booking.start_at)} -{' '}
+            {formatTime(booking.end_at)} WIB
+          </dd>
+        </div>
+        <div className="flex items-center justify-between gap-4 py-3">
+          <dt className="text-muted-foreground">Artist</dt>
+          <dd className="text-right font-semibold text-foreground">{booking.artist.name}</dd>
+        </div>
+        <div className="flex items-center justify-between gap-4 py-3">
+          <dt className="text-muted-foreground">Pembayaran</dt>
+          <dd className="text-right font-bold text-primary tabular-nums">
+            {formatRupiah(booking.total_price)}
+          </dd>
         </div>
       </dl>
+
+      <div className="rounded-xl bg-secondary/70 px-4 py-3 text-xs text-muted-foreground">
+        <p className="font-semibold text-foreground">Daftar Status Sistem Reservasi:</p>
+        <p className="mt-0.5">
+          Menunggu Konfirmasi · Dikonfirmasi · Selesai · Dibatalkan · Tidak Hadir
+        </p>
+      </div>
 
       {booking.schedule_conflict ? (
         <Alert variant="destructive">
@@ -62,8 +82,11 @@ export function BookingResult({ booking, isCancelling, isBlocked, onCancel }: Bo
         </Alert>
       ) : null}
 
-      <div className="flex flex-wrap gap-3">
-        <DownloadReceiptButton receipt={receiptFromBooking(booking)} />
+      <div className="grid gap-3 pt-1 sm:grid-cols-2">
+        <DownloadReceiptButton
+          receipt={receiptFromBooking(booking)}
+          className="w-full rounded-full"
+        />
         {canCancel ? (
           <CancelBookingDialog
             bookingCode={booking.booking_code}

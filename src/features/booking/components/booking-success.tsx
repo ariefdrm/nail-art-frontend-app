@@ -11,6 +11,7 @@ import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert'
 import { Button, buttonVariants } from '@/components/ui/button'
 import { useSavedBookings } from '@/hooks/use-saved-bookings'
 import { formatDate, formatRupiah, formatTime } from '@/lib/format'
+import { cn } from '@/lib/utils'
 
 import type { BookingConfirmation } from '@/features/booking/api'
 
@@ -56,55 +57,92 @@ export function BookingSuccess({ booking }: BookingSuccessProps) {
   }
 
   return (
-    <div className="mx-auto w-full max-w-xl space-y-8 py-8 md:py-12">
-      <div className="flex items-center gap-3">
-        <CircleCheck className="size-8" aria-hidden />
-        <h1 className="text-3xl font-semibold tracking-tight">Pemesanan terkirim</h1>
-      </div>
+    <div className="mx-auto w-full max-w-2xl py-8 md:py-12">
+      <div className="space-y-6 rounded-2xl border border-border bg-card p-6 sm:p-8">
+        <div className="text-center">
+          <div className="mx-auto flex size-16 items-center justify-center rounded-full bg-status-confirmed">
+            <CircleCheck className="size-8 text-status-confirmed-foreground" aria-hidden />
+          </div>
+          <h1 className="mt-4 font-display text-3xl font-bold tracking-tight text-foreground">
+            Pemesanan terkirim
+          </h1>
+          <p className="mt-1 text-sm text-muted-foreground">
+            Jadwal Anda telah tercatat di sistem antrean studio kami.
+          </p>
+        </div>
 
-      <section aria-labelledby="code-title" className="space-y-2">
-        <h2 id="code-title" className="text-sm text-muted-foreground">
-          Kode booking Anda
-        </h2>
-        <div className="flex items-center justify-between gap-3 rounded-lg border border-border p-4">
-          <BookingCode code={booking.booking_code} className="text-3xl font-medium" />
-          <Button
-            type="button"
-            variant="outline"
-            size="lg"
-            onClick={() => void copyCode(booking.booking_code)}
+        <section aria-labelledby="code-title" className="space-y-3">
+          <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-border bg-background p-4">
+            <div>
+              <h2 id="code-title" className="text-xs font-medium text-muted-foreground">
+                Kode booking Anda
+              </h2>
+              <BookingCode
+                code={booking.booking_code}
+                className="mt-0.5 text-2xl font-bold text-primary"
+              />
+            </div>
+            <Button
+              type="button"
+              variant="outline"
+              size="lg"
+              className="rounded-full bg-card"
+              onClick={() => void copyCode(booking.booking_code)}
+            >
+              <Copy aria-hidden />
+              Salin
+            </Button>
+          </div>
+          <div className="flex justify-center">
+            <StatusBadge status={booking.status} />
+          </div>
+        </section>
+
+        <dl className="divide-y divide-border rounded-xl border border-border bg-background/50 text-sm">
+          <div className="flex items-center justify-between gap-4 px-4 py-3">
+            <dt className="text-muted-foreground">Layanan</dt>
+            <dd className="text-right font-semibold text-foreground">{booking.service_name}</dd>
+          </div>
+          <div className="flex items-center justify-between gap-4 px-4 py-3">
+            <dt className="text-muted-foreground">Tanggal &amp; jam</dt>
+            <dd className="text-right font-semibold text-foreground tabular-nums">
+              {formatDate(booking.start_at)}, {formatTime(booking.start_at)} WIB
+            </dd>
+          </div>
+          <div className="flex items-center justify-between gap-4 px-4 py-3">
+            <dt className="text-muted-foreground">Total biaya</dt>
+            <dd className="text-right text-base font-bold text-primary tabular-nums">
+              {formatRupiah(booking.total_price)}
+            </dd>
+          </div>
+        </dl>
+
+        <Alert>
+          <Info aria-hidden />
+          <AlertTitle>Pemilik akan mengonfirmasi pesanan Anda</AlertTitle>
+          <AlertDescription>
+            Unduh bukti atau simpan kode ini bersama nomor HP Anda untuk mengecek atau membatalkan
+            pesanan. Kode juga tersimpan di perangkat ini (tanpa nomor HP).
+          </AlertDescription>
+        </Alert>
+
+        <div className="space-y-3 pt-2">
+          <Link
+            to="/cek-booking"
+            className={cn(buttonVariants({ size: 'lg' }), 'w-full rounded-full')}
           >
-            <Copy aria-hidden />
-            Salin
-          </Button>
+            Cek status pesanan
+          </Link>
+          <div className="grid gap-3 sm:grid-cols-2">
+            <Link
+              to="/"
+              className={cn(buttonVariants({ size: 'lg', variant: 'outline' }), 'rounded-full')}
+            >
+              Kembali ke beranda
+            </Link>
+            <DownloadReceiptButton receipt={booking} className="w-full rounded-full" />
+          </div>
         </div>
-        <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-3 pt-2">
-          <StatusBadge status={booking.status} />
-          <DownloadReceiptButton receipt={booking} className="w-full sm:w-auto" />
-        </div>
-      </section>
-
-      <p className="font-medium tabular-nums">
-        {booking.service_name}, {formatDate(booking.start_at)}, {formatTime(booking.start_at)} WIB,{' '}
-        {formatRupiah(booking.total_price)}
-      </p>
-
-      <Alert>
-        <Info aria-hidden />
-        <AlertTitle>Pemilik akan mengonfirmasi pesanan Anda</AlertTitle>
-        <AlertDescription>
-          Unduh bukti atau simpan kode ini bersama nomor HP Anda untuk mengecek atau membatalkan
-          pesanan. Kode juga tersimpan di perangkat ini (tanpa nomor HP).
-        </AlertDescription>
-      </Alert>
-
-      <div className="flex flex-wrap gap-3">
-        <Link to="/cek-booking" className={buttonVariants({ size: 'lg' })}>
-          Cek status pesanan
-        </Link>
-        <Link to="/" className={buttonVariants({ size: 'lg', variant: 'outline' })}>
-          Kembali ke beranda
-        </Link>
       </div>
     </div>
   )

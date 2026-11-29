@@ -92,22 +92,25 @@ export function BookingLookup() {
   }
 
   return (
-    <div className="mx-auto w-full max-w-xl space-y-8 py-8 md:py-12">
-      <div className="space-y-2">
-        <h1 className="text-3xl font-semibold tracking-tight md:text-4xl">Cek booking</h1>
-        <p className="text-muted-foreground">
-          Masukkan kode dan nomor HP yang Anda gunakan saat memesan.
-        </p>
+    <div className="mx-auto w-full max-w-2xl space-y-6 py-8 md:py-12">
+      <div className="space-y-5 rounded-2xl border border-border bg-card p-6 sm:p-8">
+        <div className="space-y-1.5">
+          <h1 className="font-display text-3xl font-bold tracking-tight text-foreground">
+            Cek booking
+          </h1>
+          <p className="text-sm text-muted-foreground">
+            Masukkan kode dan nomor HP yang Anda gunakan saat memesan.
+          </p>
+        </div>
+
+        <SavedBookingsList
+          items={saved.items}
+          onPick={(code) => setPrefill({ code, at: Date.now() })}
+          onRemove={saved.remove}
+        />
+
+        <LookupForm onSubmit={search} isBlocked={isBlocked} prefill={prefill} />
       </div>
-
-      <SavedBookingsList
-        items={saved.items}
-        onPick={(code) => setPrefill({ code, at: Date.now() })}
-        onRemove={saved.remove}
-      />
-
-      <LookupForm onSubmit={search} isBlocked={isBlocked} prefill={prefill} />
-
       <div aria-live="polite" className="space-y-4">
         {isBlocked ? (
           <Alert variant="destructive">

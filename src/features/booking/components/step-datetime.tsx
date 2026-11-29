@@ -47,7 +47,7 @@ export function StepDatetime({
 
   return (
     <div className="space-y-8">
-      <div className="flex flex-wrap items-baseline justify-between gap-2 text-sm">
+      <div className="flex flex-wrap items-baseline justify-between gap-2 rounded-2xl border border-border bg-card px-4 py-3 text-sm">
         <p className="font-medium">
           {service.name}
           <span className="font-normal text-muted-foreground tabular-nums">
@@ -74,7 +74,7 @@ export function StepDatetime({
           disabled={{ before: parseDay(todayWib()), after: parseDay(maxBookingDateWib()) }}
           startMonth={parseDay(todayWib())}
           endMonth={parseDay(maxBookingDateWib())}
-          className="w-full rounded-lg border border-border"
+          className="w-full rounded-2xl border border-border bg-card"
         />
       </section>
 

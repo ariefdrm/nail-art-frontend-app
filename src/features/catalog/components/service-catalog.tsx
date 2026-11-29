@@ -1,4 +1,5 @@
-import { Sparkles } from 'lucide-react'
+import { Link } from '@tanstack/react-router'
+import { ArrowRight, Sparkles } from 'lucide-react'
 
 import { EmptyState } from '@/components/common/empty-state'
 import { ErrorState } from '@/components/common/error-state'
@@ -87,6 +88,26 @@ export function ServiceCatalog({ search, onSearchChange }: ServiceCatalogProps) 
           </ServiceGrid>
         </div>
       ) : null}
+
+      <div className="flex flex-wrap items-center justify-between gap-4 rounded-2xl bg-primary px-6 py-6 text-primary-foreground sm:px-8">
+        <div className="flex items-start gap-3">
+          <Sparkles className="mt-0.5 size-5 shrink-0 text-gold" aria-hidden />
+          <div>
+            <h2 className="font-display text-lg font-bold">Sudah Menemukan Layanan yang Cocok?</h2>
+            <p className="mt-0.5 text-sm text-primary-foreground/80">
+              Pilih jadwal kosong secara real-time atau lampirkan referensi desain kuku saat
+              pemesanan.
+            </p>
+          </div>
+        </div>
+        <Link
+          to="/pesan"
+          className="inline-flex min-h-11 items-center gap-2 rounded-full bg-gold px-6 text-sm font-semibold text-gold-foreground transition-colors hover:bg-gold/90"
+        >
+          Pesan Sekarang
+          <ArrowRight className="size-4" aria-hidden />
+        </Link>
+      </div>
 
       <ServiceDetailSheet
         serviceId={search.layanan}

@@ -22,11 +22,11 @@ export function StepReview({ service, startAt, artistName, guest }: StepReviewPr
   ]
 
   return (
-    <dl className="divide-y divide-border rounded-lg border border-border">
+    <dl className="divide-y divide-border rounded-2xl border border-border bg-card">
       {rows.map(([term, value]) => (
         <div key={term} className="grid gap-1 p-4 sm:grid-cols-[10rem_1fr] sm:gap-4">
           <dt className="text-sm text-muted-foreground">{term}</dt>
-          <dd className="font-medium tabular-nums">{value}</dd>
+          <dd className="font-semibold text-foreground tabular-nums">{value}</dd>
         </div>
       ))}
     </dl>

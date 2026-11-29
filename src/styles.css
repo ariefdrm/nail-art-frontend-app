@@ -57,6 +57,8 @@ body {
   --color-secondary-foreground: var(--secondary-foreground);
   --color-secondary: var(--secondary);
   --color-primary-foreground: var(--primary-foreground);
+  --color-gold: var(--gold);
+  --color-gold-foreground: var(--gold-foreground);
   --color-primary: var(--primary);
   --color-popover-foreground: var(--popover-foreground);
   --color-popover: var(--popover);
@@ -73,35 +75,37 @@ body {
   --radius-4xl: calc(var(--radius) * 2.6);
 }
 
-/* The ONLY place for design tokens (DESIGN_SPEC.md section 2). Achromatic, light only. */
+/* The ONLY place for design tokens (DESIGN_SPEC.md section 2). The Nail Palace palette, light only. */
 :root {
   color-scheme: light;
 
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.145 0 0);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.145 0 0);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.145 0 0);
-  --primary: oklch(0.145 0 0);
-  --primary-foreground: oklch(0.985 0 0);
-  --secondary: oklch(0.97 0 0);
-  --secondary-foreground: oklch(0.145 0 0);
-  --muted: oklch(0.97 0 0);
-  --muted-foreground: oklch(0.45 0 0);
-  --accent: oklch(0.97 0 0);
-  --accent-foreground: oklch(0.145 0 0);
-  --destructive: oklch(0.145 0 0);
-  --border: oklch(0.92 0 0);
-  --input: oklch(0.65 0 0);
-  --ring: oklch(0.145 0 0);
-  --overlay: oklch(0 0 0 / 0.4);
+  --background: #faf7f7;
+  --foreground: #330b14;
+  --card: #ffffff;
+  --card-foreground: #330b14;
+  --popover: #ffffff;
+  --popover-foreground: #330b14;
+  --primary: #4a1521;
+  --primary-foreground: #ffffff;
+  --gold: #c59b77;
+  --gold-foreground: #330b14;
+  --secondary: #f5ecec;
+  --secondary-foreground: #4a1521;
+  --muted: #f5ecec;
+  --muted-foreground: #6b7280;
+  --accent: #f5ecec;
+  --accent-foreground: #4a1521;
+  --destructive: #991b1b;
+  --border: #f0e5e5;
+  --input: #d6c2c4;
+  --ring: #4a1521;
+  --overlay: oklch(0.18 0.05 15 / 0.45);
 
-  --chart-1: oklch(0.145 0 0);
-  --chart-2: oklch(0.35 0 0);
-  --chart-3: oklch(0.55 0 0);
-  --chart-4: oklch(0.75 0 0);
-  --chart-5: oklch(0.9 0 0);
+  --chart-1: #4a1521;
+  --chart-2: #7a2638;
+  --chart-3: #c59b77;
+  --chart-4: #d9b89c;
+  --chart-5: #f0e5e5;
 
   /* Booking status badges: the only chromatic tokens. Text on tint is at least 6:1. */
   --status-pending: oklch(0.96 0.07 85);
@@ -115,16 +119,16 @@ body {
   --status-no-show: oklch(0.95 0.04 300);
   --status-no-show-foreground: oklch(0.4 0.13 300);
 
-  --radius: 0.5rem;
+  --radius: 0.75rem;
 
-  --sidebar: oklch(0.985 0 0);
-  --sidebar-foreground: oklch(0.145 0 0);
-  --sidebar-primary: oklch(0.145 0 0);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.94 0 0);
-  --sidebar-accent-foreground: oklch(0.145 0 0);
-  --sidebar-border: oklch(0.92 0 0);
-  --sidebar-ring: oklch(0.145 0 0);
+  --sidebar: #ffffff;
+  --sidebar-foreground: #330b14;
+  --sidebar-primary: #4a1521;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #f5ecec;
+  --sidebar-accent-foreground: #4a1521;
+  --sidebar-border: #f0e5e5;
+  --sidebar-ring: #4a1521;
 }
 
 @layer base {
