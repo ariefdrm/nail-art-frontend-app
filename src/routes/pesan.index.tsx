@@ -31,7 +31,13 @@ function BookingPage() {
       <BookingWizard
         search={search}
         // Steps are pushed to history so the browser's back button walks the wizard.
-        onSearchChange={(next) => void navigate({ search: next })}
+        onSearchChange={(next) =>
+          void navigate({
+            search: next,
+            // Picking a date, time or artist stays in place; only a new step starts at the top.
+            resetScroll: next.langkah !== search.langkah,
+          })
+        }
         services={{
           services: services.data,
           isPending: services.isPending,
