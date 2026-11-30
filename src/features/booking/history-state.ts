@@ -5,5 +5,7 @@ import type { BookingConfirmation } from './api'
 declare module '@tanstack/history' {
   interface HistoryState {
     booking?: BookingConfirmation
+    /** The customer has opened the WhatsApp confirmation link, so the ticket may be shown. */
+    whatsappOpened?: boolean
   }
 }

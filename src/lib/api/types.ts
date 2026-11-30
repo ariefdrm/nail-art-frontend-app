@@ -11,6 +11,8 @@ export type Booking = Omit<Required<Schemas['Booking']>, 'service' | 'artist'> &
   service: Service
   artist: Artist
 }
+/** What `POST /bookings` returns: the booking plus the link to confirm it with the studio. */
+export type BookingCreated = Booking & { whatsapp_url: string | null }
 export type Slot = Required<Schemas['Slot']>
 export type Availability = Required<Schemas['Availability']>
 export type BusinessHour = Schemas['BusinessHour']

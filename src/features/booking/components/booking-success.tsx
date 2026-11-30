@@ -1,5 +1,5 @@
 import { Link } from '@tanstack/react-router'
-import { CircleCheck, Copy, Info } from 'lucide-react'
+import { CircleCheck, Copy, Info, MessageCircle } from 'lucide-react'
 import { useEffect } from 'react'
 import { toast } from 'sonner'
 
@@ -11,14 +11,24 @@ import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert'
 import { Button, buttonVariants } from '@/components/ui/button'
 import { useSavedBookings } from '@/hooks/use-saved-bookings'
 import { formatDate, formatRupiah, formatTime } from '@/lib/format'
+import { isWhatsAppUrl } from '@/lib/links'
+
+import { WhatsAppConfirmStep } from './whatsapp-confirm-step'
 
 import type { BookingConfirmation } from '@/features/booking/api'
 
-type BookingSuccessProps = { booking: BookingConfirmation | undefined }
+type BookingSuccessProps = {
+  booking: BookingConfirmation | undefined
+  whatsappOpened: boolean
+  onWhatsAppOpen: () => void
+}
 
-export function BookingSuccess({ booking }: BookingSuccessProps) {
+export function BookingSuccess({ booking, whatsappOpened, onWhatsAppOpen }: BookingSuccessProps) {
   const { add } = useSavedBookings()
-  const savedCode = booking?.booking_code
+  const whatsappUrl = isWhatsAppUrl(booking?.whatsapp_url) ? booking.whatsapp_url : null
+  // The ticket waits for the WhatsApp step; without a studio link there is nothing to wait for.
+  const awaitingWhatsApp = whatsappUrl !== null && !whatsappOpened
+  const savedCode = awaitingWhatsApp ? undefined : booking?.booking_code
   const serviceName = booking?.service_name
   const startAt = booking?.start_at
 
@@ -44,6 +54,10 @@ export function BookingSuccess({ booking }: BookingSuccessProps) {
         />
       </div>
     )
+  }
+
+  if (whatsappUrl && awaitingWhatsApp) {
+    return <WhatsAppConfirmStep booking={booking} url={whatsappUrl} onOpen={onWhatsAppOpen} />
   }
 
   async function copyCode(code: string) {
@@ -99,6 +113,17 @@ export function BookingSuccess({ booking }: BookingSuccessProps) {
       </Alert>
 
       <div className="flex flex-wrap gap-3">
+        {whatsappUrl && (
+          <a
+            href={whatsappUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className={buttonVariants({ size: 'lg', variant: 'outline' })}
+          >
+            <MessageCircle aria-hidden />
+            Kirim ulang pesan WhatsApp
+          </a>
+        )}
         <Link to="/cek-booking" className={buttonVariants({ size: 'lg' })}>
           Cek status pesanan
         </Link>

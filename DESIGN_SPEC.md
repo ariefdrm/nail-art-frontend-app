@@ -309,6 +309,24 @@ Langkah 3 (data diri): kolom Nama, Nomor HP (bantu: "Contoh: 0812 3456 7890"), C
 
 ### 10.3 Berhasil `/pesan/berhasil`
 
+Bila studio punya nomor WhatsApp, halaman ini lebih dulu menampilkan langkah konfirmasi:
+
+```
+ Satu langkah lagi
+ Kirim konfirmasi ke studio lewat WhatsApp untuk mendapatkan tiket booking.
+
+ Gel Polish · Selasa, 10 November 2026 · 10.00 WIB · Rp150.000
+
+ ┌ Info ──────────────────────────────────────┐
+ │ Jangan tutup halaman ini                   │
+ │ Kirim pesannya, lalu kembali ke sini.      │
+ └────────────────────────────────────────────┘
+
+ [          Kirim via WhatsApp ▮          ]
+```
+
+Setelah tombol ditekan (atau bila tidak ada nomor studio), tampil tiket. Bila ada tautan, tombol sekunder "Kirim ulang pesan WhatsApp" ikut tampil di bawah.
+
 ```
  ✓  Pemesanan terkirim
 

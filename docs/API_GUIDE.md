@@ -2,14 +2,14 @@
 
 This is the first thing to read in a new session before writing any code that calls the API. It explains the conventions, the auth flow, the error model, every endpoint and the business rules that shape the UI. For exact field names, types and limits, the source of truth is **[`openapi.yaml`](./openapi.yaml)** in this folder.
 
-|                   |                                                                                                                                                                                                                          |
-| ----------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Backend           | `backend-nail-art-app` (Express 5, PostgreSQL), repo `ariefdrm/backend-nail-art-app`                                                                                                                                     |
-| Contract version  | `1.0.0` (31 paths, 40 operations)                                                                                                                                                                                        |
-| Synced from       | backend branch `feature/auth-cookie` @ `5f7679f` (2026-11-10, **not yet merged into `develop`**), copied on 2026-11-11. Adds the HttpOnly refresh-token cookie; everything else is unchanged since `develop` @ `00afea9` |
-| Base URL (dev)    | `http://localhost:3000/api/v1`                                                                                                                                                                                           |
-| Interactive docs  | `http://localhost:3000/docs` (backend running outside production)                                                                                                                                                        |
-| Refresh this copy | `bun --bun run api:sync` (see [`README.md`](./README.md))                                                                                                                                                                |
+|                   |                                                                                                                                                                                                                                                                                                                                                                                     |
+| ----------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Backend           | `backend-nail-art-app` (Express 5, PostgreSQL), repo `ariefdrm/backend-nail-art-app`                                                                                                                                                                                                                                                                                                |
+| Contract version  | `1.0.0` (31 paths, 40 operations)                                                                                                                                                                                                                                                                                                                                                   |
+| Synced from       | backend branch `feature/auth-cookie` @ `5f7679f` (2026-11-10, **not yet merged into `develop`**), copied on 2026-11-11. Adds the HttpOnly refresh-token cookie; everything else is unchanged since `develop` @ `00afea9`. Re-copied on 2026-11-30 from `feature/booking-whatsapp-confirm` @ `320eaab` (**not yet merged into `develop`**) (adds `whatsapp_url` to `POST /bookings`) |
+| Base URL (dev)    | `http://localhost:3000/api/v1`                                                                                                                                                                                                                                                                                                                                                      |
+| Interactive docs  | `http://localhost:3000/docs` (backend running outside production)                                                                                                                                                                                                                                                                                                                   |
+| Refresh this copy | `bun --bun run api:sync` (see [`README.md`](./README.md))                                                                                                                                                                                                                                                                                                                           |
 
 If this copy and a running backend disagree, the running backend and its `documents/openapi.yaml` win: re-sync, then tell the user what changed.
 
@@ -229,7 +229,9 @@ All examples use `BASE=http://localhost:3000/api/v1`.
 ```text
 GET  /services                       -> pick a service (id, name, duration_minutes, price)
 GET  /availability?service_id=&date=YYYY-MM-DD[&artist_id=]   -> slots
-POST /bookings                       -> 201 booking (status "pending") with booking_code
+POST /bookings                       -> 201 booking (status "pending") with booking_code and whatsapp_url
+(customer opens whatsapp_url)        -> sends the prefilled confirmation to the studio; then the ticket is shown.
+                                        null = no studio number; the app cannot know whether the message was sent
 GET  /bookings/{code}?phone=...      -> status
 PATCH /bookings/{code}/cancel        -> cancel
 ```

@@ -36,7 +36,14 @@ test('S-01: book a slot, look it up with the code, cancel it', async ({ page, re
   await page.getByRole('button', { name: 'Lanjut' }).click()
 
   await expect(page.getByRole('heading', { name: 'Tinjau dan kirim' })).toBeVisible()
+  // Nothing is sent to WhatsApp from a test run.
+  await page.context().route('https://wa.me/**', (route) => route.abort())
   await page.getByRole('button', { name: 'Kirim pemesanan' }).click()
+
+  // With a studio number configured, the ticket appears only after the WhatsApp step.
+  const whatsapp = page.getByRole('link', { name: 'Kirim via WhatsApp' })
+  await expect(whatsapp.or(page.getByRole('heading', { name: 'Pemesanan terkirim' }))).toBeVisible()
+  if (await whatsapp.isVisible()) await whatsapp.click()
 
   await expect(page.getByRole('heading', { name: 'Pemesanan terkirim' })).toBeVisible()
   const code =

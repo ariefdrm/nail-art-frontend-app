@@ -170,6 +170,7 @@ Built in order on `test/ai-prototype`, **one module = one commit**. The user dec
 | FE-9  | Dashboard and CSV export                                                                                         | FE-13, FE-14 | done   |
 | FE-10 | Notifications inbox and Web Push opt-in                                                                          | FE-15, FE-16 | done   |
 | FE-11 | Polish: empty/loading/error pass, accessibility pass, end-to-end smoke test, README                              | FE-18        | done   |
+| FE-12 | WhatsApp confirmation step before the booking ticket (`whatsapp_url`)                                            | FE-03        | done   |
 
 ## Definition of done (per module)
 

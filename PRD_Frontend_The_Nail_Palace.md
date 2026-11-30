@@ -124,7 +124,8 @@ Prioritas: **P0** wajib untuk prototipe yang bisa didemokan, **P1** penting, **P
 - Langkah 2: kalender dengan batas hari ini sampai `VITE_MAX_ADVANCE_DAYS` hari ke depan; setelah tanggal dipilih, ambil `GET /availability?service_id&date` dan tampilkan slot (jam mulai, "10.00"). Slot kosong -> "Tidak ada jadwal tersedia pada tanggal ini, coba tanggal lain." Pemilihan artist **disembunyikan secara default**; tautan kecil "Pilih artist" menampilkan daftar dari `GET /artists`, lalu availability diambil ulang dengan `artist_id`, dan hanya slot milik artist itu yang ditampilkan.
 - Langkah 3: nama (wajib, maks 100), nomor HP (wajib; menerima `08...`, `62...`, `+62...`; tampilkan hasil normalisasi `+62...`; hanya nomor seluler Indonesia valid), catatan (opsional, maks 500), tautan gambar referensi (opsional, `http(s)`, maks 2048).
 - Langkah 4: ringkasan (layanan, tanggal-jam WIB, durasi, harga, artist "Ditentukan studio" atau nama), tombol "Kirim pemesanan" -> `POST /bookings` dengan `start_at` persis seperti dikembalikan availability.
-- Setelah `201`: pindah ke `/pesan/berhasil` yang menampilkan **kode booking** besar, tombol salin, ringkasan, status "Menunggu konfirmasi", dan penjelasan bahwa pemilik akan mengonfirmasi. Tampilkan peringatan: "Simpan kode ini bersama nomor HP Anda untuk mengecek atau membatalkan pesanan." Data hanya ada di state navigasi; me-refresh halaman menampilkan arahan ke `/cek-booking`.
+- **Konfirmasi WhatsApp:** setelah `201`, bila respons memuat `whatsapp_url` (tautan `https://wa.me/`), `/pesan/berhasil` lebih dulu menampilkan langkah "Satu langkah lagi": ringkasan dan tombol "Kirim via WhatsApp" (tab baru, `rel="noopener noreferrer"`) ke nomor studio dengan pesan terisi. Tiket (kode, bukti, simpan kode di perangkat) baru tampil setelah tombol ditekan, dan menyediakan "Kirim ulang pesan WhatsApp". Aplikasi tidak dapat memastikan pesan benar-benar terkirim; reservasi sudah tersimpan sebelum langkah ini. Tanda "sudah ditekan" disimpan di state navigasi, bukan web storage. Bila `whatsapp_url` `null`, tiket langsung tampil.
+- Tiket di `/pesan/berhasil` menampilkan **kode booking** besar, tombol salin, ringkasan, status "Menunggu konfirmasi", dan penjelasan bahwa pemilik akan mengonfirmasi. Tampilkan peringatan: "Simpan kode ini bersama nomor HP Anda untuk mengecek atau membatalkan pesanan." Data hanya ada di state navigasi; me-refresh halaman menampilkan arahan ke `/cek-booking`.
 - **Bukti booking:** tombol "Unduh bukti" membuat gambar PNG (kode, status, layanan, jadwal, artist, total) di peramban, tanpa backend. Kode booking juga diingat di perangkat itu (`localStorage` `np.bookings`, maks. 5; **nomor HP tidak pernah disimpan**).
 - Kriteria penerimaan:
   - `409 SLOT_UNAVAILABLE` saat kirim: kembali ke langkah 2, ambil ulang slot, tampilkan pesan "Jadwal tersebut baru saja terisi. Silakan pilih jam lain." Data diri tidak hilang.
@@ -241,7 +242,7 @@ Prioritas: **P0** wajib untuk prototipe yang bisa didemokan, **P1** penting, **P
 
 ## 7. Alur utama
 
-**Customer memesan (S-01):** `/` -> "Pesan sekarang" -> pilih layanan -> pilih tanggal -> pilih jam -> isi data -> tinjau -> kirim -> kode booking -> (nanti) `/cek-booking`.
+**Customer memesan (S-01):** `/` -> "Pesan sekarang" -> pilih layanan -> pilih tanggal -> pilih jam -> isi data -> tinjau -> kirim -> kirim konfirmasi via WhatsApp -> kode booking -> (nanti) `/cek-booking`.
 
 **Pemilik memproses pesanan baru (S-05):** notifikasi (lonceng atau push) "Reservasi baru" -> buka detail -> Konfirmasi -> tombol WhatsApp untuk memberi tahu customer.
 

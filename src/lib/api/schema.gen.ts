@@ -192,6 +192,9 @@ export interface paths {
          *     start_at harus salah satu slot dari GET /availability; selain itu 409 SLOT_UNAVAILABLE. Tanggal di masa lalu atau
          *     melebihi MAX_ADVANCE_DAYS ditolak 422. Nomor telepon diterima dalam bentuk 08..., 62..., atau +62... dan disimpan
          *     sebagai E.164. Harga disalin dari layanan saat reservasi dibuat.
+         *     Respons memuat whatsapp_url: tautan wa.me ke nomor studio dengan pesan konfirmasi siap kirim, yang diminta
+         *     frontend untuk dibuka customer sebelum tiket ditampilkan. Backend tidak mengirim pesan itu dan tidak dapat
+         *     memastikan pesan terkirim.
          */
         post: {
             parameters: {
@@ -213,7 +216,7 @@ export interface paths {
                     };
                     content: {
                         "application/json": {
-                            data?: components["schemas"]["Booking"];
+                            data?: components["schemas"]["BookingCreated"];
                         };
                     };
                 };
@@ -1921,6 +1924,14 @@ export interface components {
             created_at?: string;
             /** Format: date-time */
             updated_at?: string;
+        };
+        BookingCreated: components["schemas"]["Booking"] & {
+            /**
+             * Format: uri
+             * @description Tautan wa.me ke nomor studio (STUDIO_WHATSAPP_NUMBER) dengan pesan konfirmasi terisi; null bila nomor studio belum diatur
+             * @example https://wa.me/6281200000000?text=Halo%20The%20Nail%20Palace
+             */
+            whatsapp_url: string | null;
         };
         BusinessHour: {
             /** @description 0 = Minggu ... 6 = Sabtu */
