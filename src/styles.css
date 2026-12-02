@@ -1,10 +1,8 @@
-
-@import "tailwindcss";
-@import "tw-animate-css";
-@import "shadcn/tailwind.css";
-@import "@fontsource-variable/inter";
-
-@custom-variant dark (&:is(.dark *));
+@import 'tailwindcss';
+@import 'tw-animate-css';
+@import 'shadcn/tailwind.css';
+@import '@fontsource-variable/inter';
+@import '@fontsource-variable/bodoni-moda';
 
 * {
   box-sizing: border-box;
@@ -22,7 +20,18 @@ body {
 
 @theme inline {
   --font-heading: var(--font-sans);
+  --font-display: 'Bodoni Moda Variable', 'Didot', 'Times New Roman', serif;
   --font-sans: 'Inter Variable', sans-serif;
+  --color-status-pending: var(--status-pending);
+  --color-status-pending-foreground: var(--status-pending-foreground);
+  --color-status-confirmed: var(--status-confirmed);
+  --color-status-confirmed-foreground: var(--status-confirmed-foreground);
+  --color-status-completed: var(--status-completed);
+  --color-status-completed-foreground: var(--status-completed-foreground);
+  --color-status-cancelled: var(--status-cancelled);
+  --color-status-cancelled-foreground: var(--status-cancelled-foreground);
+  --color-status-no-show: var(--status-no-show);
+  --color-status-no-show-foreground: var(--status-no-show-foreground);
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
@@ -37,6 +46,7 @@ body {
   --color-chart-2: var(--chart-2);
   --color-chart-1: var(--chart-1);
   --color-ring: var(--ring);
+  --color-overlay: var(--overlay);
   --color-input: var(--input);
   --color-border: var(--border);
   --color-destructive: var(--destructive);
@@ -47,6 +57,8 @@ body {
   --color-secondary-foreground: var(--secondary-foreground);
   --color-secondary: var(--secondary);
   --color-primary-foreground: var(--primary-foreground);
+  --color-gold: var(--gold);
+  --color-gold-foreground: var(--gold-foreground);
   --color-primary: var(--primary);
   --color-popover-foreground: var(--popover-foreground);
   --color-popover: var(--popover);
@@ -63,73 +75,60 @@ body {
   --radius-4xl: calc(var(--radius) * 2.6);
 }
 
+/* The ONLY place for design tokens (DESIGN_SPEC.md section 2). The Nail Palace palette, light only. */
 :root {
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.141 0.005 285.823);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.141 0.005 285.823);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.141 0.005 285.823);
-  --primary: oklch(0.52 0.105 223.128);
-  --primary-foreground: oklch(0.984 0.019 200.873);
-  --secondary: oklch(0.967 0.001 286.375);
-  --secondary-foreground: oklch(0.21 0.006 285.885);
-  --muted: oklch(0.967 0.001 286.375);
-  --muted-foreground: oklch(0.552 0.016 285.938);
-  --accent: oklch(0.967 0.001 286.375);
-  --accent-foreground: oklch(0.21 0.006 285.885);
-  --destructive: oklch(0.577 0.245 27.325);
-  --border: oklch(0.92 0.004 286.32);
-  --input: oklch(0.92 0.004 286.32);
-  --ring: oklch(0.705 0.015 286.067);
-  --chart-1: oklch(0.865 0.127 207.078);
-  --chart-2: oklch(0.715 0.143 215.221);
-  --chart-3: oklch(0.609 0.126 221.723);
-  --chart-4: oklch(0.52 0.105 223.128);
-  --chart-5: oklch(0.45 0.085 224.283);
-  --radius: 0.625rem;
-  --sidebar: oklch(0.985 0 0);
-  --sidebar-foreground: oklch(0.141 0.005 285.823);
-  --sidebar-primary: oklch(0.609 0.126 221.723);
-  --sidebar-primary-foreground: oklch(0.984 0.019 200.873);
-  --sidebar-accent: oklch(0.967 0.001 286.375);
-  --sidebar-accent-foreground: oklch(0.21 0.006 285.885);
-  --sidebar-border: oklch(0.92 0.004 286.32);
-  --sidebar-ring: oklch(0.705 0.015 286.067);
-}
+  color-scheme: light;
 
-.dark {
-  --background: oklch(0.141 0.005 285.823);
-  --foreground: oklch(0.985 0 0);
-  --card: oklch(0.21 0.006 285.885);
-  --card-foreground: oklch(0.985 0 0);
-  --popover: oklch(0.21 0.006 285.885);
-  --popover-foreground: oklch(0.985 0 0);
-  --primary: oklch(0.45 0.085 224.283);
-  --primary-foreground: oklch(0.984 0.019 200.873);
-  --secondary: oklch(0.274 0.006 286.033);
-  --secondary-foreground: oklch(0.985 0 0);
-  --muted: oklch(0.274 0.006 286.033);
-  --muted-foreground: oklch(0.705 0.015 286.067);
-  --accent: oklch(0.274 0.006 286.033);
-  --accent-foreground: oklch(0.985 0 0);
-  --destructive: oklch(0.704 0.191 22.216);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.552 0.016 285.938);
-  --chart-1: oklch(0.865 0.127 207.078);
-  --chart-2: oklch(0.715 0.143 215.221);
-  --chart-3: oklch(0.609 0.126 221.723);
-  --chart-4: oklch(0.52 0.105 223.128);
-  --chart-5: oklch(0.45 0.085 224.283);
-  --sidebar: oklch(0.21 0.006 285.885);
-  --sidebar-foreground: oklch(0.985 0 0);
-  --sidebar-primary: oklch(0.715 0.143 215.221);
-  --sidebar-primary-foreground: oklch(0.302 0.056 229.695);
-  --sidebar-accent: oklch(0.274 0.006 286.033);
-  --sidebar-accent-foreground: oklch(0.985 0 0);
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.552 0.016 285.938);
+  --background: #faf7f7;
+  --foreground: #330b14;
+  --card: #ffffff;
+  --card-foreground: #330b14;
+  --popover: #ffffff;
+  --popover-foreground: #330b14;
+  --primary: #4a1521;
+  --primary-foreground: #ffffff;
+  --gold: #c59b77;
+  --gold-foreground: #330b14;
+  --secondary: #f5ecec;
+  --secondary-foreground: #4a1521;
+  --muted: #f5ecec;
+  --muted-foreground: #6b7280;
+  --accent: #f5ecec;
+  --accent-foreground: #4a1521;
+  --destructive: #991b1b;
+  --border: #f0e5e5;
+  --input: #d6c2c4;
+  --ring: #4a1521;
+  --overlay: oklch(0.18 0.05 15 / 0.45);
+
+  --chart-1: #4a1521;
+  --chart-2: #7a2638;
+  --chart-3: #c59b77;
+  --chart-4: #d9b89c;
+  --chart-5: #f0e5e5;
+
+  /* Booking status badges: the only chromatic tokens. Text on tint is at least 6:1. */
+  --status-pending: oklch(0.96 0.07 85);
+  --status-pending-foreground: oklch(0.42 0.1 65);
+  --status-confirmed: oklch(0.95 0.07 150);
+  --status-confirmed-foreground: oklch(0.36 0.1 150);
+  --status-completed: oklch(0.95 0.04 250);
+  --status-completed-foreground: oklch(0.38 0.12 250);
+  --status-cancelled: oklch(0.96 0.03 25);
+  --status-cancelled-foreground: oklch(0.46 0.17 25);
+  --status-no-show: oklch(0.95 0.04 300);
+  --status-no-show-foreground: oklch(0.4 0.13 300);
+
+  --radius: 0.75rem;
+
+  --sidebar: #ffffff;
+  --sidebar-foreground: #330b14;
+  --sidebar-primary: #4a1521;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #f5ecec;
+  --sidebar-accent-foreground: #4a1521;
+  --sidebar-border: #f0e5e5;
+  --sidebar-ring: #4a1521;
 }
 
 @layer base {
@@ -141,5 +140,165 @@ body {
   }
   html {
     @apply font-sans;
+  }
+}
+
+/* Calm motion: users who ask for less get none (DESIGN_SPEC.md section 7). */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Switch for a fully black and white site (DESIGN_SPEC.md section 8). Off by default:
+   .media img { filter: grayscale(1) } */
+
+/* The one orchestrated moment: the home headline rises into place once on load. */
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.rise {
+  animation: rise 200ms cubic-bezier(0.2, 0, 0, 1) both;
+}
+.rise-2 {
+  animation-delay: 80ms;
+}
+.rise-3 {
+  animation-delay: 160ms;
+}
+.rise-4 {
+  animation-delay: 240ms;
+}
+
+/* Luxury motion (home page). One easing for all of it; reduced-motion users get the end state. */
+:root {
+  --ease-luxe: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Headline lines slide up from behind a mask. */
+.line-mask {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.08em;
+  margin-bottom: -0.08em;
+}
+@keyframes line-up {
+  from {
+    transform: translateY(105%);
+  }
+  to {
+    transform: none;
+  }
+}
+.line-up {
+  display: block;
+  animation: line-up 1000ms var(--ease-luxe) both;
+  animation-delay: calc(var(--i, 0) * 110ms + 100ms);
+}
+
+/* Scroll reveal: <Reveal> flips data-visible once the element enters the viewport. */
+.reveal {
+  opacity: 0;
+  transform: translateY(20px);
+  transition:
+    opacity 800ms var(--ease-luxe),
+    transform 800ms var(--ease-luxe);
+  transition-delay: calc(var(--i, 0) * 100ms);
+}
+.reveal[data-visible='true'] {
+  opacity: 1;
+  transform: none;
+}
+
+/* A rule that draws itself from the left when its section is revealed. */
+.draw {
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 1100ms var(--ease-luxe);
+  transition-delay: calc(var(--i, 0) * 140ms);
+}
+[data-visible='true'] .draw {
+  transform: scaleX(1);
+}
+
+/* Items that appear one after another when their content changes. */
+@keyframes stagger-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.stagger-in {
+  animation: stagger-in 450ms var(--ease-luxe) both;
+  animation-delay: calc(var(--i, 0) * 60ms);
+}
+
+/* Endless strip of service names. */
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee 45s linear infinite;
+}
+.marquee:hover .marquee-track {
+  animation-play-state: paused;
+}
+.marquee {
+  mask-image: linear-gradient(to right, transparent, #000 10%, #000 90%, transparent);
+}
+
+/* Black panel with a soft light that follows the pointer (set by <Spotlight>). */
+.spotlight {
+  background-image: radial-gradient(
+    28rem circle at var(--x, 70%) var(--y, 0%),
+    color-mix(in oklab, var(--primary-foreground) 16%, transparent),
+    transparent 60%
+  );
+}
+
+/* FAQ answers open with a height transition where the browser supports it. */
+.faq-item {
+  interpolate-size: allow-keywords;
+}
+.faq-item::details-content {
+  height: 0;
+  overflow: clip;
+  transition:
+    height 400ms var(--ease-luxe),
+    content-visibility 400ms allow-discrete;
+}
+.faq-item[open]::details-content {
+  height: auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal,
+  .draw {
+    opacity: 1;
+    transform: none;
+  }
+  .marquee-track {
+    animation: none;
   }
 }

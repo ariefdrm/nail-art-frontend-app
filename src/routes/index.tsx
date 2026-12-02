@@ -1,19 +1,25 @@
-import { Button } from '@/components/ui/button'
 import { createFileRoute } from '@tanstack/react-router'
+
+import { FeaturedServices } from '@/features/catalog/components/featured-services'
+import { ClosingCta } from '@/features/home/components/closing-cta'
+import { Faq } from '@/features/home/components/faq'
+import { Hero } from '@/features/home/components/hero'
+import { HowToOrder } from '@/features/home/components/how-to-order'
+import { ServiceMarquee } from '@/features/home/components/service-marquee'
+// from '@/features/home/components/how-to-order'
+import { CustomerLayout } from '@/layouts/customer-layout'
 
 export const Route = createFileRoute('/')({ component: Home, ssr: false })
 
 function Home() {
-  const message: string = 'Hello, World'
-
   return (
-    <div className="p-8">
-      <h1 className="text-4xl font-bold">Welcome to TanStack Start</h1>
-      <h2 className="text-2xl font-bold">{message}</h2>
-      <p className="mt-4 text-lg">
-        Edit <code>src/routes/index.tsx</code> to get started.
-      </p>
-      <Button variant="default">Hello</Button>
-    </div>
+    <CustomerLayout>
+      <Hero />
+      <ServiceMarquee />
+      <FeaturedServices />
+      <HowToOrder />
+      <Faq />
+      <ClosingCta />
+    </CustomerLayout>
   )
 }

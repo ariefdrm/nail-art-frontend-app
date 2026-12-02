@@ -10,33 +10,209 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as CekBookingRouteImport } from './routes/cek-booking'
+import { Route as LayananRouteImport } from './routes/layanan'
+import { Route as AdminAppRouteImport } from './routes/admin/_app'
+import { Route as AdminLoginRouteImport } from './routes/admin/login'
+import { Route as PesanIndexRouteImport } from './routes/pesan.index'
+import { Route as PesanBerhasilRouteImport } from './routes/pesan.berhasil'
+import { Route as AdminAppIndexRouteImport } from './routes/admin/_app/index'
+import { Route as AdminAppArtistRouteImport } from './routes/admin/_app/artist'
+import { Route as AdminAppEksporRouteImport } from './routes/admin/_app/ekspor'
+import { Route as AdminAppJadwalRouteImport } from './routes/admin/_app/jadwal'
+import { Route as AdminAppLayananRouteImport } from './routes/admin/_app/layanan'
+import { Route as AdminAppNotifikasiRouteImport } from './routes/admin/_app/notifikasi'
+import { Route as AdminAppPengaturanRouteImport } from './routes/admin/_app/pengaturan'
+import { Route as AdminAppReservasiRouteImport } from './routes/admin/_app/reservasi'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const CekBookingRoute = CekBookingRouteImport.update({
+  id: '/cek-booking',
+  path: '/cek-booking',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LayananRoute = LayananRouteImport.update({
+  id: '/layanan',
+  path: '/layanan',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminAppRoute = AdminAppRouteImport.update({
+  id: '/admin/_app',
+  path: '/admin',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminLoginRoute = AdminLoginRouteImport.update({
+  id: '/admin/login',
+  path: '/admin/login',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PesanIndexRoute = PesanIndexRouteImport.update({
+  id: '/pesan/',
+  path: '/pesan/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PesanBerhasilRoute = PesanBerhasilRouteImport.update({
+  id: '/pesan/berhasil',
+  path: '/pesan/berhasil',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminAppIndexRoute = AdminAppIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => AdminAppRoute,
+} as any)
+const AdminAppArtistRoute = AdminAppArtistRouteImport.update({
+  id: '/artist',
+  path: '/artist',
+  getParentRoute: () => AdminAppRoute,
+} as any)
+const AdminAppEksporRoute = AdminAppEksporRouteImport.update({
+  id: '/ekspor',
+  path: '/ekspor',
+  getParentRoute: () => AdminAppRoute,
+} as any)
+const AdminAppJadwalRoute = AdminAppJadwalRouteImport.update({
+  id: '/jadwal',
+  path: '/jadwal',
+  getParentRoute: () => AdminAppRoute,
+} as any)
+const AdminAppLayananRoute = AdminAppLayananRouteImport.update({
+  id: '/layanan',
+  path: '/layanan',
+  getParentRoute: () => AdminAppRoute,
+} as any)
+const AdminAppNotifikasiRoute = AdminAppNotifikasiRouteImport.update({
+  id: '/notifikasi',
+  path: '/notifikasi',
+  getParentRoute: () => AdminAppRoute,
+} as any)
+const AdminAppPengaturanRoute = AdminAppPengaturanRouteImport.update({
+  id: '/pengaturan',
+  path: '/pengaturan',
+  getParentRoute: () => AdminAppRoute,
+} as any)
+const AdminAppReservasiRoute = AdminAppReservasiRouteImport.update({
+  id: '/reservasi',
+  path: '/reservasi',
+  getParentRoute: () => AdminAppRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/cek-booking': typeof CekBookingRoute
+  '/layanan': typeof LayananRoute
+  '/admin': typeof AdminAppRouteWithChildren
+  '/admin/login': typeof AdminLoginRoute
+  '/pesan/berhasil': typeof PesanBerhasilRoute
+  '/pesan/': typeof PesanIndexRoute
+  '/admin/artist': typeof AdminAppArtistRoute
+  '/admin/ekspor': typeof AdminAppEksporRoute
+  '/admin/jadwal': typeof AdminAppJadwalRoute
+  '/admin/layanan': typeof AdminAppLayananRoute
+  '/admin/notifikasi': typeof AdminAppNotifikasiRoute
+  '/admin/pengaturan': typeof AdminAppPengaturanRoute
+  '/admin/reservasi': typeof AdminAppReservasiRoute
+  '/admin/': typeof AdminAppIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/cek-booking': typeof CekBookingRoute
+  '/layanan': typeof LayananRoute
+  '/admin/login': typeof AdminLoginRoute
+  '/pesan/berhasil': typeof PesanBerhasilRoute
+  '/pesan': typeof PesanIndexRoute
+  '/admin/artist': typeof AdminAppArtistRoute
+  '/admin/ekspor': typeof AdminAppEksporRoute
+  '/admin/jadwal': typeof AdminAppJadwalRoute
+  '/admin/layanan': typeof AdminAppLayananRoute
+  '/admin/notifikasi': typeof AdminAppNotifikasiRoute
+  '/admin/pengaturan': typeof AdminAppPengaturanRoute
+  '/admin/reservasi': typeof AdminAppReservasiRoute
+  '/admin': typeof AdminAppIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/cek-booking': typeof CekBookingRoute
+  '/layanan': typeof LayananRoute
+  '/admin/_app': typeof AdminAppRouteWithChildren
+  '/admin/login': typeof AdminLoginRoute
+  '/pesan/berhasil': typeof PesanBerhasilRoute
+  '/pesan/': typeof PesanIndexRoute
+  '/admin/_app/artist': typeof AdminAppArtistRoute
+  '/admin/_app/ekspor': typeof AdminAppEksporRoute
+  '/admin/_app/jadwal': typeof AdminAppJadwalRoute
+  '/admin/_app/layanan': typeof AdminAppLayananRoute
+  '/admin/_app/notifikasi': typeof AdminAppNotifikasiRoute
+  '/admin/_app/pengaturan': typeof AdminAppPengaturanRoute
+  '/admin/_app/reservasi': typeof AdminAppReservasiRoute
+  '/admin/_app/': typeof AdminAppIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/cek-booking'
+    | '/layanan'
+    | '/admin'
+    | '/admin/login'
+    | '/pesan/berhasil'
+    | '/pesan/'
+    | '/admin/artist'
+    | '/admin/ekspor'
+    | '/admin/jadwal'
+    | '/admin/layanan'
+    | '/admin/notifikasi'
+    | '/admin/pengaturan'
+    | '/admin/reservasi'
+    | '/admin/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/cek-booking'
+    | '/layanan'
+    | '/admin/login'
+    | '/pesan/berhasil'
+    | '/pesan'
+    | '/admin/artist'
+    | '/admin/ekspor'
+    | '/admin/jadwal'
+    | '/admin/layanan'
+    | '/admin/notifikasi'
+    | '/admin/pengaturan'
+    | '/admin/reservasi'
+    | '/admin'
+  id:
+    | '__root__'
+    | '/'
+    | '/cek-booking'
+    | '/layanan'
+    | '/admin/_app'
+    | '/admin/login'
+    | '/pesan/berhasil'
+    | '/pesan/'
+    | '/admin/_app/artist'
+    | '/admin/_app/ekspor'
+    | '/admin/_app/jadwal'
+    | '/admin/_app/layanan'
+    | '/admin/_app/notifikasi'
+    | '/admin/_app/pengaturan'
+    | '/admin/_app/reservasi'
+    | '/admin/_app/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  CekBookingRoute: typeof CekBookingRoute
+  LayananRoute: typeof LayananRoute
+  AdminAppRoute: typeof AdminAppRouteWithChildren
+  AdminLoginRoute: typeof AdminLoginRoute
+  PesanBerhasilRoute: typeof PesanBerhasilRoute
+  PesanIndexRoute: typeof PesanIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +224,141 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/cek-booking': {
+      id: '/cek-booking'
+      path: '/cek-booking'
+      fullPath: '/cek-booking'
+      preLoaderRoute: typeof CekBookingRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/layanan': {
+      id: '/layanan'
+      path: '/layanan'
+      fullPath: '/layanan'
+      preLoaderRoute: typeof LayananRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin/_app': {
+      id: '/admin/_app'
+      path: '/admin'
+      fullPath: '/admin'
+      preLoaderRoute: typeof AdminAppRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin/login': {
+      id: '/admin/login'
+      path: '/admin/login'
+      fullPath: '/admin/login'
+      preLoaderRoute: typeof AdminLoginRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/pesan/': {
+      id: '/pesan/'
+      path: '/pesan'
+      fullPath: '/pesan/'
+      preLoaderRoute: typeof PesanIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/pesan/berhasil': {
+      id: '/pesan/berhasil'
+      path: '/pesan/berhasil'
+      fullPath: '/pesan/berhasil'
+      preLoaderRoute: typeof PesanBerhasilRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin/_app/': {
+      id: '/admin/_app/'
+      path: '/'
+      fullPath: '/admin/'
+      preLoaderRoute: typeof AdminAppIndexRouteImport
+      parentRoute: typeof AdminAppRoute
+    }
+    '/admin/_app/artist': {
+      id: '/admin/_app/artist'
+      path: '/artist'
+      fullPath: '/admin/artist'
+      preLoaderRoute: typeof AdminAppArtistRouteImport
+      parentRoute: typeof AdminAppRoute
+    }
+    '/admin/_app/ekspor': {
+      id: '/admin/_app/ekspor'
+      path: '/ekspor'
+      fullPath: '/admin/ekspor'
+      preLoaderRoute: typeof AdminAppEksporRouteImport
+      parentRoute: typeof AdminAppRoute
+    }
+    '/admin/_app/jadwal': {
+      id: '/admin/_app/jadwal'
+      path: '/jadwal'
+      fullPath: '/admin/jadwal'
+      preLoaderRoute: typeof AdminAppJadwalRouteImport
+      parentRoute: typeof AdminAppRoute
+    }
+    '/admin/_app/layanan': {
+      id: '/admin/_app/layanan'
+      path: '/layanan'
+      fullPath: '/admin/layanan'
+      preLoaderRoute: typeof AdminAppLayananRouteImport
+      parentRoute: typeof AdminAppRoute
+    }
+    '/admin/_app/notifikasi': {
+      id: '/admin/_app/notifikasi'
+      path: '/notifikasi'
+      fullPath: '/admin/notifikasi'
+      preLoaderRoute: typeof AdminAppNotifikasiRouteImport
+      parentRoute: typeof AdminAppRoute
+    }
+    '/admin/_app/pengaturan': {
+      id: '/admin/_app/pengaturan'
+      path: '/pengaturan'
+      fullPath: '/admin/pengaturan'
+      preLoaderRoute: typeof AdminAppPengaturanRouteImport
+      parentRoute: typeof AdminAppRoute
+    }
+    '/admin/_app/reservasi': {
+      id: '/admin/_app/reservasi'
+      path: '/reservasi'
+      fullPath: '/admin/reservasi'
+      preLoaderRoute: typeof AdminAppReservasiRouteImport
+      parentRoute: typeof AdminAppRoute
+    }
   }
 }
 
+interface AdminAppRouteChildren {
+  AdminAppArtistRoute: typeof AdminAppArtistRoute
+  AdminAppEksporRoute: typeof AdminAppEksporRoute
+  AdminAppJadwalRoute: typeof AdminAppJadwalRoute
+  AdminAppLayananRoute: typeof AdminAppLayananRoute
+  AdminAppNotifikasiRoute: typeof AdminAppNotifikasiRoute
+  AdminAppPengaturanRoute: typeof AdminAppPengaturanRoute
+  AdminAppReservasiRoute: typeof AdminAppReservasiRoute
+  AdminAppIndexRoute: typeof AdminAppIndexRoute
+}
+
+const AdminAppRouteChildren: AdminAppRouteChildren = {
+  AdminAppArtistRoute: AdminAppArtistRoute,
+  AdminAppEksporRoute: AdminAppEksporRoute,
+  AdminAppJadwalRoute: AdminAppJadwalRoute,
+  AdminAppLayananRoute: AdminAppLayananRoute,
+  AdminAppNotifikasiRoute: AdminAppNotifikasiRoute,
+  AdminAppPengaturanRoute: AdminAppPengaturanRoute,
+  AdminAppReservasiRoute: AdminAppReservasiRoute,
+  AdminAppIndexRoute: AdminAppIndexRoute,
+}
+
+const AdminAppRouteWithChildren = AdminAppRoute._addFileChildren(
+  AdminAppRouteChildren,
+)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  CekBookingRoute: CekBookingRoute,
+  LayananRoute: LayananRoute,
+  AdminAppRoute: AdminAppRouteWithChildren,
+  AdminLoginRoute: AdminLoginRoute,
+  PesanBerhasilRoute: PesanBerhasilRoute,
+  PesanIndexRoute: PesanIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
