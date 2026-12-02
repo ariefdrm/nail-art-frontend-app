@@ -8,6 +8,7 @@ import { ConfirmDialog } from '@/components/common/confirm-dialog'
 import { EmptyState } from '@/components/common/empty-state'
 import { ErrorState } from '@/components/common/error-state'
 import { PageHeader } from '@/components/common/page-header'
+import { ServiceImage } from '@/components/common/service-image'
 import { Button, buttonVariants } from '@/components/ui/button'
 import { Skeleton } from '@/components/ui/skeleton'
 import { useAdminServicesQuery, useDeleteServiceMutation } from '@/features/admin-services/queries'
@@ -114,11 +115,14 @@ export function ServicesAdmin({ search, onSearchChange }: ServicesAdminProps) {
                   !service.is_active && 'text-muted-foreground',
                 )}
               >
-                <div>
-                  <p className="font-medium">{service.name}</p>
-                  <p className="text-sm text-muted-foreground">
-                    {formatCategory(service.category)}
-                  </p>
+                <div className="flex items-center gap-3">
+                  <ServiceImage service={service} className="w-10 shrink-0 rounded" />
+                  <div className="min-w-0">
+                    <p className="font-medium">{service.name}</p>
+                    <p className="text-sm text-muted-foreground">
+                      {formatCategory(service.category)}
+                    </p>
+                  </div>
                 </div>
                 <p className="text-sm tabular-nums">{formatDuration(service.duration_minutes)}</p>
                 <p className="font-medium tabular-nums">{formatRupiah(service.price)}</p>

@@ -1,6 +1,7 @@
 import { Link } from '@tanstack/react-router'
 
 import { ErrorState } from '@/components/common/error-state'
+import { ServiceImage } from '@/components/common/service-image'
 import { buttonVariants } from '@/components/ui/button'
 import {
   Sheet,
@@ -14,8 +15,6 @@ import { Skeleton } from '@/components/ui/skeleton'
 import { toApiError } from '@/lib/api/errors'
 import { useServiceQuery } from '@/lib/api/public-queries'
 import { formatCategory, formatDuration, formatRupiah } from '@/lib/format'
-
-import { ServiceImage } from './service-image'
 
 type ServiceDetailSheetProps = {
   serviceId: string | undefined

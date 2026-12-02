@@ -1,18 +1,21 @@
 import { isHttpUrl } from '@/lib/links'
 import { cn } from '@/lib/utils'
 
+import { CategoryArt, getCategoryArtKey } from './category-art'
+
 import type { Service } from '@/lib/api/types'
 
 type ServiceImageProps = {
-  service: Pick<Service, 'name' | 'image_url'>
+  service: Pick<Service, 'name' | 'image_url' | 'category'>
   className?: string
 }
 
 /**
- * Fixed 4:5 frame. The photo is the only color on the page; without one, the service's initial
- * stands in at display size (DESIGN_SPEC.md section 8).
+ * Fixed 4:5 frame. The studio's photo wins; without one, an illustration for the service's
+ * category stands in, and a category without art falls back to the service's initial.
  */
 export function ServiceImage({ service, className }: ServiceImageProps) {
+  const artKey = getCategoryArtKey(service.category)
   return (
     <div
       className={cn(
@@ -28,6 +31,8 @@ export function ServiceImage({ service, className }: ServiceImageProps) {
           loading="lazy"
           className="size-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
         />
+      ) : artKey ? (
+        <CategoryArt artKey={artKey} />
       ) : (
         <span
           aria-hidden
