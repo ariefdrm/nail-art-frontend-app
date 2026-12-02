@@ -2,6 +2,7 @@ import { FormField } from '@/components/common/form-field'
 import { Input } from '@/components/ui/input'
 import { Textarea } from '@/components/ui/textarea'
 import { formatPhone, normalizePhone } from '@/lib/format'
+import { cn } from '@/lib/utils'
 
 import type { GuestValues } from '@/lib/guest-schema'
 import type { UseFormRegisterReturn } from 'react-hook-form'
@@ -22,7 +23,7 @@ export function GuestFields({ register, errors, phone, className }: GuestFieldsP
   const normalized = normalizePhone(phone) ? formatPhone(phone) : null
 
   return (
-    <div className={className ?? 'space-y-6'}>
+    <div className={cn('space-y-6 rounded-2xl border border-border bg-card p-6', className)}>
       <FormField id="customer_name" label="Nama" error={errors.customer_name?.message}>
         {(control) => <Input {...control} autoComplete="name" {...register('customer_name')} />}
       </FormField>

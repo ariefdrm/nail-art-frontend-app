@@ -42,7 +42,7 @@ export function StepService({ state, selectedId, onSelect }: StepServiceProps) {
   }
 
   return (
-    <ul className="space-y-3">
+    <ul className="grid gap-4 sm:grid-cols-2">
       {state.services.map((service) => {
         const isSelected = service.id === selectedId
         return (
@@ -52,20 +52,38 @@ export function StepService({ state, selectedId, onSelect }: StepServiceProps) {
               aria-pressed={isSelected}
               onClick={() => onSelect(service)}
               className={cn(
-                'flex min-h-20 w-full items-center justify-between gap-4 rounded-lg border p-4 text-left outline-none',
+                'flex h-full w-full flex-col justify-between gap-4 rounded-2xl border bg-background p-4 text-left transition-colors outline-none',
                 'focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2',
-                isSelected ? 'border-2 border-foreground' : 'border-input hover:bg-muted',
+                isSelected ? 'border-2 border-primary bg-card' : 'border-border hover:border-gold',
               )}
             >
-              <span>
-                <span className="block text-lg font-semibold">{service.name}</span>
-                <span className="block text-sm text-muted-foreground">
-                  {formatCategory(service.category)}, {formatDuration(service.duration_minutes)}
+              <div className="w-full">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="text-[11px] font-semibold tracking-wider text-gold uppercase">
+                    {formatCategory(service.category)}
+                  </span>
+                  {isSelected ? (
+                    <span className="inline-flex items-center gap-1 rounded-full bg-primary px-2.5 py-0.5 text-[11px] font-semibold text-primary-foreground">
+                      <Check className="size-3" aria-hidden />
+                      Terpilih
+                    </span>
+                  ) : null}
+                </div>
+                <span className="mt-2 block font-display text-base font-bold text-foreground">
+                  {service.name}
                 </span>
-              </span>
-              <span className="flex items-center gap-3 font-medium tabular-nums">
-                {formatRupiah(service.price)}
-                {isSelected ? <Check className="size-5" aria-hidden /> : null}
+                {service.description ? (
+                  <span className="mt-1 line-clamp-2 block text-xs text-muted-foreground">
+                    {service.description}
+                  </span>
+                ) : null}
+              </div>
+
+              <span className="block border-t border-border pt-3 text-sm font-bold text-primary tabular-nums">
+                {formatRupiah(service.price)} ·{' '}
+                <span className="font-normal text-muted-foreground">
+                  {formatDuration(service.duration_minutes)}
+                </span>
               </span>
             </button>
           </li>

@@ -24,8 +24,9 @@ function ServicesPage() {
     <CustomerLayout>
       <div className="space-y-10 py-12 md:py-16">
         <PageHeader
-          title="Layanan"
-          description="Pilih layanan, lihat durasi dan harganya, lalu pesan jam yang Anda mau."
+          eyebrow="Katalog Resmi & Harga Transparan"
+          title="Layanan & Perawatan Kuku"
+          description="Pilih layanan, lihat durasi dan harganya, lalu pesan jam yang Anda mau dengan slot real-time."
         />
         <ServiceCatalog
           search={search}

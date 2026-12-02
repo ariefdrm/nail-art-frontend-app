@@ -25,8 +25,8 @@ export function CategoryFilter({ categories, selected, onSelect }: CategoryFilte
             className={cn(
               CHIP,
               isSelected
-                ? 'border-primary bg-primary text-primary-foreground'
-                : 'border-input bg-background hover:bg-muted',
+                ? 'border-primary bg-primary font-semibold text-primary-foreground'
+                : 'border-border bg-card text-primary transition-colors hover:border-gold',
             )}
           >
             {category === undefined ? 'Semua' : formatCategory(category)}

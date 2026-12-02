@@ -1,4 +1,4 @@
-import { ArrowUpRight } from 'lucide-react'
+import { ArrowRight, Clock } from 'lucide-react'
 
 import { formatCategory, formatDuration, formatRupiah } from '@/lib/format'
 import { cn } from '@/lib/utils'
@@ -16,28 +16,40 @@ type ServiceCardProps = {
 /** Presentational: no frame, no background (DESIGN_SPEC.md section 5.7). */
 export function ServiceCard({ service, children }: ServiceCardProps) {
   const content = (
-    <>
-      <ServiceImage service={service} />
-      <span className="mt-4 block text-lg font-semibold group-hover:underline">{service.name}</span>
-      <span className="mt-1 block text-sm text-muted-foreground">
-        {formatCategory(service.category)}
+    <div className="flex h-full flex-col">
+      <span className="mt-4 block font-display text-lg font-bold text-foreground group-hover:underline">
+        {service.name}
       </span>
-      <span className="block text-sm text-muted-foreground tabular-nums">
-        {formatDuration(service.duration_minutes)}
+      <div className="relative order-first overflow-hidden rounded-xl">
+        <ServiceImage service={service} className="aspect-[16/10] rounded-xl border-0" />
+        <span className="absolute top-3 left-3 rounded-full bg-card/95 px-3 py-1 text-[11px] font-semibold tracking-wider text-primary uppercase">
+          {formatCategory(service.category)}
+        </span>
+      </div>
+
+      <span className="mt-1 inline-flex items-center gap-1.5 text-xs text-muted-foreground tabular-nums">
+        <Clock className="size-3.5 text-gold" aria-hidden />
+        {formatDuration(service.duration_minutes)} · Pengerjaan Rapi &amp; Teliti
       </span>
-      <span className="mt-2 flex items-center justify-between font-medium tabular-nums">
-        {formatRupiah(service.price)}
-        <ArrowUpRight
-          className="size-5 -translate-x-1 translate-y-1 opacity-0 transition-all duration-500 group-hover:translate-x-0 group-hover:translate-y-0 group-hover:opacity-100 group-focus-visible:translate-x-0 group-focus-visible:translate-y-0 group-focus-visible:opacity-100"
-          aria-hidden
-        />
-      </span>
-    </>
+
+      <div className="mt-auto flex items-end justify-between gap-3 border-t border-border pt-4">
+        <div>
+          <span className="block text-[11px] text-muted-foreground">Mulai dari</span>
+          <span className="block text-lg font-bold text-primary tabular-nums">
+            {formatRupiah(service.price)}
+          </span>
+        </div>
+        <span className="inline-flex items-center gap-1.5 rounded-full bg-primary px-4 py-2 text-xs font-semibold text-primary-foreground transition-colors group-hover:bg-primary/90">
+          Pilih Layanan
+          <ArrowRight className="size-3.5" aria-hidden />
+        </span>
+      </div>
+    </div>
   )
   return children(
     content,
     cn(
-      'group block w-full rounded-md text-left outline-none',
+      'group block h-full w-full rounded-2xl border border-border bg-card p-4 text-left transition-colors outline-none hover:border-gold',
       'focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2',
     ),
   )
