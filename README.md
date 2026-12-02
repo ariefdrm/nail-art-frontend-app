@@ -4,6 +4,16 @@ One web app for a single nail art studio in Jambi, Indonesia. Customers browse s
 
 Built with TanStack Start (React 19, file-based TanStack Router, SPA mode), Vite 8, TypeScript (strict), Tailwind CSS 4, shadcn/ui on Base UI, TanStack Query, react-hook-form + zod, axios and Bun. The interface is in Indonesian; code, comments and commit messages are in English.
 
+## The problem this solves
+
+The studio takes reservations by hand over WhatsApp and Instagram, and the owner works alone. This causes:
+
+- **Double-booked schedules.** Two customers get the same time because slots live in chat history. Here the booking page only offers free slots, and a slot taken a moment earlier is refused by the backend with a clear message.
+- **Time lost on chat.** The same questions (services, prices, hours, availability) are answered again and again. Customers browse services, pick a date and time and book without an account, check or cancel with their booking code and phone number, and ask the "Tanya asisten" chat widget for quick answers.
+- **Slow confirmation and no-shows.** After booking, the customer sends a ready-made WhatsApp confirmation to the studio before getting the ticket. The owner sees all bookings, confirms or reschedules them, gets notifications, and reads the dashboard (no-show rate, online share, confirmation time) at `/admin`.
+
+Not covered: online payment, customer accounts, automatic WhatsApp messages, or a no-show prediction. Whether this reduces no-shows or chat volume is not measured yet; it needs real usage data.
+
 > [!IMPORTANT]
 > Contributor guide: read [GIT_WORKFLOW.md](./GIT_WORKFLOW.md) for the branching strategy, commit conventions and pull request process. Working on this codebase with an AI agent? Start with [CLAUDE.md](./CLAUDE.md) and [CODE_STYLE.md](./CODE_STYLE.md).
 
