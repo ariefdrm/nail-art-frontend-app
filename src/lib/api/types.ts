@@ -30,3 +30,5 @@ export type Pagination = Required<Schemas['Pagination']>
 export type ApiErrorBody = Schemas['Error']
 
 export type Paginated<T> = { data: T[]; meta: Pagination }
+/** What `POST /chatbot` returns: the assistant's text and what to offer next to it. */
+export type ChatbotAnswer = Required<Schemas['ChatbotAnswer']>

@@ -1,3 +1,5 @@
+import { ChatWidget } from '@/features/chatbot/components/chat-widget'
+
 import { CustomerFooter } from './customer-footer'
 import { CustomerHeader } from './customer-header'
 import { CONTAINER, MAIN_ID } from './customer-nav'
@@ -12,6 +14,7 @@ export function CustomerLayout({ children }: CustomerLayoutProps) {
         {children}
       </main>
       <CustomerFooter />
+      <ChatWidget />
     </div>
   )
 }

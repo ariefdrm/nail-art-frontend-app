@@ -347,6 +347,35 @@ Setelah tombol ditekan (atau bila tidak ada nomor studio), tampil tiket. Bila ad
  [ Cek status pesanan ]     [ Kembali ke beranda ]
 ```
 
+### 10.3a Asisten (semua halaman customer)
+
+```
+                                   [ (balon) Tanya asisten ]   <- tombol melayang, kanan bawah
+
+ Panel samping (Sheet, kanan; layar penuh di ponsel)
+ ┌────────────────────────────────────────────┐
+ │ Asisten The Nail Palace                [X] │
+ │ Tanya layanan, harga, jam buka, atau cara  │
+ │ memesan. Jangan menulis nomor HP.          │
+ ├────────────────────────────────────────────┤
+ │ Contoh pertanyaan:                         │
+ │ [Berapa harga ...] [Jam buka ...] [...]    │
+ │                      ┌──────────────────┐  │
+ │                      │ pertanyaan Anda  │  │  <- bg-primary
+ │                      └──────────────────┘  │
+ │ ┌──────────────────┐                       │
+ │ │ jawaban asisten  │                       │  <- bg-muted
+ │ │ Mode terbatas... │ (bila fallback)       │
+ │ │ [Pesan sekarang] │ (bila book/unsure)    │
+ │ └──────────────────┘                       │
+ ├────────────────────────────────────────────┤
+ │ [ Tulis pertanyaan...                    ] │
+ │ [ Kirim ]                                  │
+ └────────────────────────────────────────────┘
+```
+
+Token warna saja, satu piksel garis (tanpa bayangan). Jawaban memakai `aria-live="polite"`.
+
 ### 10.4 Cek booking `/cek-booking`
 
 ```
