@@ -63,14 +63,15 @@ export function Hero() {
             </Link>
           </div>
 
-          <ul className="rise rise-4 mt-10 grid grid-cols-2 gap-6 border-t border-border pt-6 sm:grid-cols-4">
+          {/* The text column is only about half the container from lg up, so use two columns there. */}
+          <ul className="rise rise-4 mt-10 grid grid-cols-2 gap-x-6 gap-y-5 border-t border-border pt-6 sm:grid-cols-4 lg:grid-cols-2">
             {HIGHLIGHTS.map((item) => (
-              <li key={item.title} className="flex items-center gap-3">
-                <span className="inline-flex items-center gap-1.5 text-lg font-bold text-foreground tabular-nums">
+              <li key={item.title} className="flex min-w-0 flex-col gap-1">
+                <span className="inline-flex items-center gap-1.5 text-lg leading-tight font-bold text-foreground tabular-nums">
                   {item.title}
                   {item.hasStar ? <Star className="size-4 text-gold" aria-hidden /> : null}
                 </span>
-                <span className="mt-0.5 block text-xs text-muted-foreground">{item.label}</span>
+                <span className="text-xs leading-snug text-muted-foreground">{item.label}</span>
               </li>
             ))}
           </ul>

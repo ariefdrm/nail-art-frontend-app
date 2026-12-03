@@ -240,6 +240,14 @@ Prioritas: **P0** wajib untuk prototipe yang bisa didemokan, **P1** penting, **P
 - Setiap daftar dan formulir punya keadaan memuat (kerangka), kosong, dan galat dengan tindakan "Coba lagi"; tidak ada layar kosong tanpa penjelasan.
 - Pemeriksaan aksesibilitas dasar (bagian 9) dan uji asap ujung ke ujung.
 
+**FE-19 Asisten chatbot (P2)**
+
+- Endpoint: `POST /chatbot` (backend FR-18). Tombol melayang "Tanya asisten" di semua halaman customer membuka panel samping; panel dimuat malas (`lazy`) supaya muat awal tidak melambat.
+- Pertanyaan 1-500 karakter (spasi dirapikan), tiga pertanyaan contoh sebagai tombol, Enter mengirim dan Shift+Enter baris baru. Riwayat obrolan hanya di memori komponen (tidak ke penyimpanan web) dan panel mengingatkan agar tidak menulis nomor HP atau data pribadi.
+- Jawaban ditampilkan sebagai teks; hanya tautan `http(s)` yang dibuat tautan, tidak ada HTML mentah. `action` `book` atau `unsure` menampilkan tombol ke `/pesan`, `lookup` ke `/cek-booking`. `source` `fallback` diberi tanda "Mode terbatas: jawaban standar."
+- Galat: `429` menampilkan waktu tunggu; `422` pesan di bawah kolom; `503` atau jaringan menampilkan "Asisten sedang tidak tersedia" dengan tautan ke `/pesan` dan `/cek-booking`. Galat chatbot tidak boleh memengaruhi halaman lain.
+- Asisten tidak membuat, mengubah, atau melihat reservasi.
+
 ## 7. Alur utama
 
 **Customer memesan (S-01):** `/` -> "Pesan sekarang" -> pilih layanan -> pilih tanggal -> pilih jam -> isi data -> tinjau -> kirim -> kirim konfirmasi via WhatsApp -> kode booking -> (nanti) `/cek-booking`.

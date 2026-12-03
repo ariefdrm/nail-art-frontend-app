@@ -1,9 +1,8 @@
 import { ArrowRight, Clock } from 'lucide-react'
 
+import { ServiceImage } from '@/components/common/service-image'
 import { formatCategory, formatDuration, formatRupiah } from '@/lib/format'
 import { cn } from '@/lib/utils'
-
-import { ServiceImage } from './service-image'
 
 import type { Service } from '@/lib/api/types'
 

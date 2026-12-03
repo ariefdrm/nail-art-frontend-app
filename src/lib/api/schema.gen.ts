@@ -337,6 +337,77 @@ export interface paths {
         };
         trace?: never;
     };
+    "/chatbot": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Tanya asisten (chatbot)
+         * @description Meneruskan satu pertanyaan customer ke layanan AI (classifier + Gemini) dan mengembalikan jawabannya. Setiap
+         *     pertanyaan berdiri sendiri (tanpa riwayat percakapan). Hanya teks pertanyaan yang dikirim ke layanan AI; jangan
+         *     menulis nama, nomor telepon, atau kode booking. Asisten tidak dapat membuat, mengubah, atau melihat reservasi.
+         *     action memberi tahu frontend tombol apa yang pantas ditampilkan: book (ke /pesan), lookup (ke /cek-booking),
+         *     contact (hubungi studio), greeting, answer, atau unsure (asisten ragu akan maksud pertanyaan).
+         *     source fallback berarti Gemini gagal dan jawaban berupa teks tetap per topik.
+         *     503 CHATBOT_UNAVAILABLE bila layanan AI belum diatur, lambat (lebih dari AE_TIMEOUT_MS), atau mati; fitur lain tidak
+         *     terpengaruh.
+         */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["ChatbotAsk"];
+                };
+            };
+            responses: {
+                /** @description Jawaban asisten */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data?: components["schemas"]["ChatbotAnswer"];
+                        };
+                    };
+                };
+                422: components["responses"]["ValidationError"];
+                429: components["responses"]["RateLimited"];
+                /** @description Layanan AI tidak tersedia (CHATBOT_UNAVAILABLE) */
+                503: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        /**
+                         * @example {
+                         *       "error": {
+                         *         "code": "CHATBOT_UNAVAILABLE",
+                         *         "message": "Asisten sedang tidak tersedia. Coba lagi nanti."
+                         *       }
+                         *     }
+                         */
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/auth/login": {
         parameters: {
             query?: never;
@@ -1932,6 +2003,18 @@ export interface components {
              * @example https://wa.me/6281200000000?text=Halo%20The%20Nail%20Palace
              */
             whatsapp_url: string | null;
+        };
+        ChatbotAsk: {
+            /** @example Berapa harga Manicure Basic? */
+            question: string;
+        };
+        ChatbotAnswer: {
+            /** @description Teks untuk ditampilkan; dapat memuat baris baru dan tautan */
+            answer: string;
+            /** @enum {string} */
+            action: "answer" | "book" | "lookup" | "greeting" | "contact" | "unsure";
+            /** @enum {string} */
+            source: "gemini" | "fallback";
         };
         BusinessHour: {
             /** @description 0 = Minggu ... 6 = Sabtu */
