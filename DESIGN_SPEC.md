@@ -248,6 +248,8 @@ Setiap daftar, formulir, dan panel punya empat keadaan yang dirancang: **memuat,
 
 ## 10. Wireframe halaman
 
+Mockup visual (Figma): <https://www.figma.com/design/6cYzwudv09cabFtshSI5EU/The_Nail_Palace_UIUX_Design>
+
 Wireframe adalah acuan struktur, bukan piksel. `[ ]` tombol, `( )` pilihan, `▮` elemen terisi hitam, `░` kerangka/latar lembut.
 
 ### 10.1 Beranda `/` (seluler dan desktop sama alurnya)
