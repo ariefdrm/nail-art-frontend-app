@@ -23,6 +23,7 @@ services:
       # Override with: VITE_API_BASE_URL=http://192.168.1.10:3000/api/v1 docker compose ...
       VITE_API_BASE_URL: ${VITE_API_BASE_URL:-http://localhost:3000/api/v1}
       VITE_MAX_ADVANCE_DAYS: ${VITE_MAX_ADVANCE_DAYS:-60}
+      VITE_ANALYTICS_URL: ${VITE_ANALYTICS_URL:-}
 
     volumes:
       # Live editing. ":z" lets SELinux hosts (Fedora, RHEL) share the folder; other systems ignore it.

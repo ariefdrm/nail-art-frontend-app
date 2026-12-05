@@ -109,4 +109,17 @@ describe('ExportPanel', () => {
     expect(await screen.findByText('Anda tidak memiliki akses ke fitur ini.')).toBeInTheDocument()
     expect(saved).not.toHaveBeenCalled()
   })
+
+  it('links to the analytics dashboard in a new tab when one is configured', async () => {
+    await renderWithRouter(<ExportPanel analyticsUrl="http://analytics.test" />)
+
+    const link = screen.getByRole('link', { name: /Buka dasbor analitik/ })
+    expect(link).toHaveAttribute('href', 'http://analytics.test')
+    expect(link).toHaveAttribute('rel', 'noopener noreferrer')
+  })
+
+  it('shows no analytics link when none is configured', async () => {
+    await render()
+    expect(screen.queryByRole('link', { name: /dasbor analitik/i })).not.toBeInTheDocument()
+  })
 })
