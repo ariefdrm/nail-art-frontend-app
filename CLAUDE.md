@@ -174,6 +174,14 @@ Built in order on `test/ai-prototype`, **one module = one commit**. The user dec
 | FE-13 | Chatbot widget: floating "Tanya asisten" button on customer pages, `POST /chatbot` (`features/chatbot`)                                        | FE-19        | done   |
 | FE-14 | Chatbot history (owner only): `/admin/chatbot`, `GET /admin/chatbot/logs` with text, action, source and date filters (`features/chatbot-logs`) | (not in PRD) | done   |
 
+## Noted, not built yet
+
+- **PWA.** The app is not a PWA: no web app manifest, no install icons, no offline cache. `public/sw.js` only handles Web Push. If it is asked for, keep it light: manifest and icons, a simple offline page, **no caching of API data** (stale free slots would mislead), and extend the existing `sw.js` so push keeps working. The course checklist does not require it.
+
+## Mockup
+
+UI/UX mockup in Figma: <https://www.figma.com/design/6cYzwudv09cabFtshSI5EU/The_Nail_Palace_UIUX_Design>
+
 ## Definition of done (per module)
 
 1. Requirements in the PRD for the module are met, including the listed failure paths (validation, 401, 404, 409, 429).

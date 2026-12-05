@@ -14,6 +14,10 @@ Built with TanStack Start (React 19, file-based TanStack Router, SPA mode), Vite
 
 The app is on Vercel; `vercel.json` forwards `/api/v1` to the API server, so the browser sees one origin.
 
+## Mockup
+
+UI/UX design in Figma: <https://www.figma.com/design/6cYzwudv09cabFtshSI5EU/The_Nail_Palace_UIUX_Design>
+
 ## The problem this solves
 
 The studio takes reservations by hand over WhatsApp and Instagram, and the owner works alone. This causes:
