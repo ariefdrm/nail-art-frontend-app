@@ -2,6 +2,7 @@ import { Link } from '@tanstack/react-router'
 
 import { Reveal } from '@/components/common/reveal'
 import { buttonVariants } from '@/components/ui/button'
+import { cn } from '@/lib/utils'
 
 import { Spotlight } from './spotlight'
 
@@ -23,22 +24,19 @@ export function ClosingCta() {
           <div className="mt-10 flex flex-wrap gap-3">
             <Link
               to="/pesan"
-              className={buttonVariants({
-                size: 'xl',
-                className:
-                  'bg-primary-foreground text-primary hover:bg-primary-foreground/90 focus-visible:ring-primary-foreground focus-visible:ring-offset-primary',
-              })}
+              className={cn(
+                buttonVariants({ size: 'xl' }),
+                'bg-primary-foreground text-primary hover:bg-primary-foreground/90 focus-visible:ring-primary-foreground focus-visible:ring-offset-primary',
+              )}
             >
               Pesan sekarang
             </Link>
             <Link
               to="/cek-booking"
-              className={buttonVariants({
-                size: 'xl',
-                variant: 'outline',
-                className:
-                  'border-primary-foreground/40 bg-transparent text-primary-foreground hover:bg-primary-foreground/10 hover:text-primary-foreground focus-visible:ring-primary-foreground focus-visible:ring-offset-primary',
-              })}
+              className={cn(
+                buttonVariants({ size: 'xl', variant: 'outline' }),
+                'border-primary-foreground/40 bg-transparent text-primary-foreground hover:bg-primary-foreground/10 hover:text-primary-foreground focus-visible:ring-primary-foreground focus-visible:ring-offset-primary',
+              )}
             >
               Cek booking
             </Link>
