@@ -31,7 +31,8 @@ export function ServiceCard({ service, children }: ServiceCardProps) {
         {formatDuration(service.duration_minutes)} · Pengerjaan Rapi &amp; Teliti
       </span>
 
-      <div className="mt-auto flex items-end justify-between gap-3 border-t border-border pt-4">
+      {/* Wraps in the two-column phone grid, where price and button do not fit on one line. */}
+      <div className="mt-auto flex flex-wrap items-end justify-between gap-3 border-t border-border pt-4">
         <div>
           <span className="block text-[11px] text-muted-foreground">Mulai dari</span>
           <span className="block text-lg font-bold text-primary tabular-nums">
