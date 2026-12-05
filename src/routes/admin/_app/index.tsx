@@ -1,7 +1,9 @@
 import { createFileRoute } from '@tanstack/react-router'
 import { z } from 'zod'
 
+import { AnalyticsEmbed } from '@/features/dashboard/components/analytics-embed'
 import { DashboardView } from '@/features/dashboard/components/dashboard-view'
+import { ENV } from '@/lib/env'
 
 const DAY = /^\d{4}-\d{2}-\d{2}$/
 
@@ -22,10 +24,16 @@ function AdminHome() {
   const search = Route.useSearch()
   const navigate = Route.useNavigate()
   return (
-    <DashboardView
-      adminName={admin.name}
-      search={search}
-      onSearchChange={(next) => void navigate({ search: next, replace: true })}
-    />
+    <div className="space-y-14">
+      <DashboardView
+        adminName={admin.name}
+        search={search}
+        onSearchChange={(next) => void navigate({ search: next, replace: true })}
+      />
+      {/* Owner only, like the CSV export that feeds it. */}
+      {admin.role === 'owner' && ENV.VITE_ANALYTICS_URL ? (
+        <AnalyticsEmbed url={ENV.VITE_ANALYTICS_URL} />
+      ) : null}
+    </div>
   )
 }
