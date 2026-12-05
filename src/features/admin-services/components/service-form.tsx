@@ -1,7 +1,7 @@
 import { zodResolver } from '@hookform/resolvers/zod'
 import { Loader2, TriangleAlert } from 'lucide-react'
 import { useState } from 'react'
-import { Controller, useForm } from 'react-hook-form'
+import { Controller, useForm, useWatch } from 'react-hook-form'
 import { toast } from 'sonner'
 
 import { FormField } from '@/components/common/form-field'
@@ -12,6 +12,7 @@ import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { Switch } from '@/components/ui/switch'
 import { Textarea } from '@/components/ui/textarea'
+import { ImageLinkPreview } from '@/features/admin-services/components/image-link-preview'
 import {
   useCreateServiceMutation,
   useUpdateServiceMutation,
@@ -49,6 +50,7 @@ export function ServiceForm({ service, categories, onSaved }: ServiceFormProps) 
   const update = useUpdateServiceMutation(service?.id ?? '')
   const isPending = create.isPending || update.isPending
   const { errors } = form.formState
+  const imageUrl = useWatch({ control: form.control, name: 'image_url' })
 
   async function submit(values: ServiceFormValues) {
     setNotice(null)
@@ -146,13 +148,14 @@ export function ServiceForm({ service, categories, onSaved }: ServiceFormProps) 
         <FormField
           id="image_url"
           label="Tautan foto (opsional)"
-          hint="Foto ini tampil di katalog. Tempel alamat gambar yang diawali https://."
+          hint="Foto ini tampil di katalog. Tempel alamat gambarnya (klik kanan gambar, salin alamat gambar), bukan alamat halaman."
           error={errors.image_url?.message}
         >
           {(control) => (
             <Input {...control} type="url" inputMode="url" {...form.register('image_url')} />
           )}
         </FormField>
+        <ImageLinkPreview url={imageUrl} />
 
         <div className="flex items-center justify-between gap-4 rounded-lg border border-border p-4">
           <div>

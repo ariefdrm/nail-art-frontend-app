@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react'
+import { fireEvent, render, screen } from '@testing-library/react'
 import { describe, expect, it } from 'vitest'
 
 import { getCategoryArtKey } from './category-art'
@@ -49,5 +49,21 @@ describe('ServiceImage', () => {
     )
     expect(container.querySelector('svg')).toBeNull()
     expect(screen.getByText('W')).toBeInTheDocument()
+  })
+
+  it('shows the category art instead of a broken picture', () => {
+    const { container } = render(
+      <ServiceImage
+        service={{
+          name: 'Gel Polish',
+          category: 'Manicure',
+          image_url: 'https://example.com/halaman',
+        }}
+      />,
+    )
+    fireEvent.error(screen.getByRole('img', { name: 'Gel Polish' }))
+
+    expect(screen.queryByRole('img')).toBeNull()
+    expect(container.querySelector('svg[aria-hidden]')).not.toBeNull()
   })
 })
