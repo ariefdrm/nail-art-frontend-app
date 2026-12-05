@@ -4,6 +4,16 @@ One web app for a single nail art studio in Jambi, Indonesia. Customers browse s
 
 Built with TanStack Start (React 19, file-based TanStack Router, SPA mode), Vite 8, TypeScript (strict), Tailwind CSS 4, shadcn/ui on Base UI, TanStack Query, react-hook-form + zod, axios and Bun. The interface is in Indonesian; code, comments and commit messages are in English.
 
+## Live
+
+| What                             | Address                                        |
+| -------------------------------- | ---------------------------------------------- |
+| Web app (customers and `/admin`) | <https://the-nail-palace.vercel.app>           |
+| API, health check                | <https://43-134-118-210.sslip.io/health/ready> |
+| Data science dashboard           | <https://datasciencs-nail-art.streamlit.app/>  |
+
+The app is on Vercel; `vercel.json` forwards `/api/v1` to the API server, so the browser sees one origin.
+
 ## The problem this solves
 
 The studio takes reservations by hand over WhatsApp and Instagram, and the owner works alone. This causes:
