@@ -123,7 +123,7 @@ After adding a shadcn component (`bunx --bun shadcn@latest add <name>`) run `bun
 
 **Unit and component tests** (`bun --bun run test`, part of `verify`). Vitest + Testing Library + MSW, with the API mocked from the contract and the browser's push APIs faked. Tests sit next to the code as `*.test.ts(x)` and query by role and label.
 
-**End-to-end smoke tests** (`bun --bun run test:e2e`, optional). Playwright drives a real browser against a stack you start yourself: the backend and the frontend. They cover public pages (single `h1`, page language, landmarks, no sideways scrolling at phone width, skip link), a wrong lookup, the sign-in guard and, with credentials, the admin flow.
+**End-to-end smoke tests** (`bun --bun run test:e2e`, optional). Playwright drives a real browser against a stack you start yourself: the backend and the frontend. They cover public pages (single `h1`, page language, landmarks, no sideways scrolling at phone width, skip link), a wrong lookup, the sign-in guard and, with credentials, the admin session and the owner's working day (`e2e/admin-flows.spec.ts`, desktop only): confirming a new booking with only the valid status moves offered (S-05), a manual booking with a note, a reschedule and a cancel that needs a reason (S-06, S-07), and blocking time over a booking through the conflict check (S-08).
 
 ```bash
 bun --bun run e2e:install                        # once: downloads Chromium
@@ -131,7 +131,7 @@ bun --bun run test:e2e                           # public specs
 E2E_ADMIN_EMAIL=... E2E_ADMIN_PASSWORD=... bun --bun run test:e2e   # plus the admin specs
 ```
 
-Notes: the booking spec **creates a real booking and cancels it again** (a cancelled booking named "Uji Otomatis" stays in the database it runs against); the backend rate-limits bookings and lookups per IP, so the specs run one at a time. On Linux the browser needs system libraries; `bunx playwright install-deps chromium` installs them (needs `sudo`). `E2E_BASE_URL` and `E2E_API_URL` override the default addresses.
+Notes: the booking spec **creates a real booking and cancels it again** (a cancelled booking named "Uji Otomatis" stays in the database it runs against); the admin-flow specs do the same with bookings named "Uji Admin ..." (cancelled in cleanup even when a test fails) and remove the one-artist, 30-minute block they create; the backend rate-limits bookings and lookups per IP, so the specs run one at a time. On Linux the browser needs system libraries; `bunx playwright install-deps chromium` installs them (needs `sudo`). `E2E_BASE_URL` and `E2E_API_URL` override the default addresses.
 
 ## Production build
 

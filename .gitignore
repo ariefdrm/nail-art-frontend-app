@@ -12,3 +12,7 @@ dist-ssr
 __unconfig*
 todos.json
 .vscode
+
+# Playwright output
+test-results/
+playwright-report/
