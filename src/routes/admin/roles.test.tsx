@@ -83,3 +83,27 @@ describe('owner-only export', () => {
     expect(await screen.findByRole('heading', { name: 'Dashboard' })).toBeInTheDocument()
   })
 })
+
+describe('owner-only chatbot history', () => {
+  it('is in the menu and lists the history for the owner', async () => {
+    signInAs('owner')
+    server.use(
+      http.get(`${API}/admin/chatbot/logs`, () =>
+        HttpResponse.json({ data: [], meta: { page: 1, per_page: 20, total: 0, total_pages: 0 } }),
+      ),
+    )
+    await open('/admin/chatbot')
+
+    expect(await screen.findByRole('heading', { name: 'Riwayat chatbot' })).toBeInTheDocument()
+    expect(await screen.findByText('Belum ada riwayat')).toBeInTheDocument()
+    expect(screen.getAllByRole('link', { name: 'Riwayat chatbot' }).length).toBeGreaterThan(0)
+  })
+
+  it('is hidden from the menu for staff, and a direct visit explains why', async () => {
+    signInAs('staff')
+    await open('/admin/chatbot')
+
+    expect(await screen.findByText('Anda tidak memiliki akses')).toBeInTheDocument()
+    expect(screen.queryByRole('link', { name: 'Riwayat chatbot' })).not.toBeInTheDocument()
+  })
+})

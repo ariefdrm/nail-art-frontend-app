@@ -18,6 +18,7 @@ import { Route as PesanIndexRouteImport } from './routes/pesan.index'
 import { Route as PesanBerhasilRouteImport } from './routes/pesan.berhasil'
 import { Route as AdminAppIndexRouteImport } from './routes/admin/_app/index'
 import { Route as AdminAppArtistRouteImport } from './routes/admin/_app/artist'
+import { Route as AdminAppChatbotRouteImport } from './routes/admin/_app/chatbot'
 import { Route as AdminAppEksporRouteImport } from './routes/admin/_app/ekspor'
 import { Route as AdminAppJadwalRouteImport } from './routes/admin/_app/jadwal'
 import { Route as AdminAppLayananRouteImport } from './routes/admin/_app/layanan'
@@ -70,6 +71,11 @@ const AdminAppArtistRoute = AdminAppArtistRouteImport.update({
   path: '/artist',
   getParentRoute: () => AdminAppRoute,
 } as any)
+const AdminAppChatbotRoute = AdminAppChatbotRouteImport.update({
+  id: '/chatbot',
+  path: '/chatbot',
+  getParentRoute: () => AdminAppRoute,
+} as any)
 const AdminAppEksporRoute = AdminAppEksporRouteImport.update({
   id: '/ekspor',
   path: '/ekspor',
@@ -110,6 +116,7 @@ export interface FileRoutesByFullPath {
   '/pesan/berhasil': typeof PesanBerhasilRoute
   '/pesan/': typeof PesanIndexRoute
   '/admin/artist': typeof AdminAppArtistRoute
+  '/admin/chatbot': typeof AdminAppChatbotRoute
   '/admin/ekspor': typeof AdminAppEksporRoute
   '/admin/jadwal': typeof AdminAppJadwalRoute
   '/admin/layanan': typeof AdminAppLayananRoute
@@ -126,6 +133,7 @@ export interface FileRoutesByTo {
   '/pesan/berhasil': typeof PesanBerhasilRoute
   '/pesan': typeof PesanIndexRoute
   '/admin/artist': typeof AdminAppArtistRoute
+  '/admin/chatbot': typeof AdminAppChatbotRoute
   '/admin/ekspor': typeof AdminAppEksporRoute
   '/admin/jadwal': typeof AdminAppJadwalRoute
   '/admin/layanan': typeof AdminAppLayananRoute
@@ -144,6 +152,7 @@ export interface FileRoutesById {
   '/pesan/berhasil': typeof PesanBerhasilRoute
   '/pesan/': typeof PesanIndexRoute
   '/admin/_app/artist': typeof AdminAppArtistRoute
+  '/admin/_app/chatbot': typeof AdminAppChatbotRoute
   '/admin/_app/ekspor': typeof AdminAppEksporRoute
   '/admin/_app/jadwal': typeof AdminAppJadwalRoute
   '/admin/_app/layanan': typeof AdminAppLayananRoute
@@ -163,6 +172,7 @@ export interface FileRouteTypes {
     | '/pesan/berhasil'
     | '/pesan/'
     | '/admin/artist'
+    | '/admin/chatbot'
     | '/admin/ekspor'
     | '/admin/jadwal'
     | '/admin/layanan'
@@ -179,6 +189,7 @@ export interface FileRouteTypes {
     | '/pesan/berhasil'
     | '/pesan'
     | '/admin/artist'
+    | '/admin/chatbot'
     | '/admin/ekspor'
     | '/admin/jadwal'
     | '/admin/layanan'
@@ -196,6 +207,7 @@ export interface FileRouteTypes {
     | '/pesan/berhasil'
     | '/pesan/'
     | '/admin/_app/artist'
+    | '/admin/_app/chatbot'
     | '/admin/_app/ekspor'
     | '/admin/_app/jadwal'
     | '/admin/_app/layanan'
@@ -280,6 +292,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminAppArtistRouteImport
       parentRoute: typeof AdminAppRoute
     }
+    '/admin/_app/chatbot': {
+      id: '/admin/_app/chatbot'
+      path: '/chatbot'
+      fullPath: '/admin/chatbot'
+      preLoaderRoute: typeof AdminAppChatbotRouteImport
+      parentRoute: typeof AdminAppRoute
+    }
     '/admin/_app/ekspor': {
       id: '/admin/_app/ekspor'
       path: '/ekspor'
@@ -327,6 +346,7 @@ declare module '@tanstack/react-router' {
 
 interface AdminAppRouteChildren {
   AdminAppArtistRoute: typeof AdminAppArtistRoute
+  AdminAppChatbotRoute: typeof AdminAppChatbotRoute
   AdminAppEksporRoute: typeof AdminAppEksporRoute
   AdminAppJadwalRoute: typeof AdminAppJadwalRoute
   AdminAppLayananRoute: typeof AdminAppLayananRoute
@@ -338,6 +358,7 @@ interface AdminAppRouteChildren {
 
 const AdminAppRouteChildren: AdminAppRouteChildren = {
   AdminAppArtistRoute: AdminAppArtistRoute,
+  AdminAppChatbotRoute: AdminAppChatbotRoute,
   AdminAppEksporRoute: AdminAppEksporRoute,
   AdminAppJadwalRoute: AdminAppJadwalRoute,
   AdminAppLayananRoute: AdminAppLayananRoute,

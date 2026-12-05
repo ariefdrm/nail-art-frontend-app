@@ -32,3 +32,7 @@ export type ApiErrorBody = Schemas['Error']
 export type Paginated<T> = { data: T[]; meta: Pagination }
 /** What `POST /chatbot` returns: the assistant's text and what to offer next to it. */
 export type ChatbotAnswer = Required<Schemas['ChatbotAnswer']>
+/** One answered chatbot question in the owner's history (`GET /admin/chatbot/logs`). */
+export type ChatLog = Required<Schemas['ChatLog']>
+export type ChatbotAction = ChatLog['action']
+export type ChatbotSource = ChatLog['source']
