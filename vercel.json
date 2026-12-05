@@ -4,7 +4,13 @@
   "installCommand": "bun install --frozen-lockfile",
   "buildCommand": "NITRO_PRESET=node_server bun --bun run build",
   "outputDirectory": ".output/public",
-  "rewrites": [{ "source": "/(.*)", "destination": "/_shell.html" }],
+  "rewrites": [
+    {
+      "source": "/api/v1/:path*",
+      "destination": "https://43-134-118-210.sslip.io/api/v1/:path*"
+    },
+    { "source": "/(.*)", "destination": "/_shell.html" }
+  ],
   "headers": [
     {
       "source": "/assets/(.*)",
