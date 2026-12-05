@@ -33,7 +33,7 @@ type Message =
 function AnswerText({ text }: { text: string }) {
   const parts = text.split(/(https?:\/\/[^\s)]+)/g)
   return (
-    <p className="whitespace-pre-wrap">
+    <p className="wrap-anywhere whitespace-pre-wrap">
       {parts.map((part, index) =>
         isHttpUrl(part) ? (
           <a
