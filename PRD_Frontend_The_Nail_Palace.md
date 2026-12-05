@@ -211,6 +211,7 @@ Prioritas: **P0** wajib untuk prototipe yang bisa didemokan, **P1** penting, **P
 
 - Halaman `/admin/ekspor` hanya untuk `owner` (menu disembunyikan bagi `staff`; akses langsung menampilkan "Anda tidak memiliki akses"). Filter opsional `date_from`, `date_to`, `status`.
 - Unduh lewat axios sebagai `blob` (token bearer wajib), simpan dengan nama dari header `Content-Disposition`. Tampilkan penjelasan isi: tanpa nama, nomor HP, kode booking, dan catatan bebas; pelanggan dikenali lewat `customer_ref`.
+- Bila `VITE_ANALYTICS_URL` diisi, tampilkan tautan "Buka dasbor analitik" (tab baru) ke dasbor tim Data Science; owner mengunggah CSV hasil ekspor di sana. Kosong = tautan disembunyikan.
 - Kriteria: indikator proses selama mengunduh; `403` dan `422` ditangani; tidak ada tautan `<a href>` langsung ke endpoint.
 
 **FE-15 Notifikasi (P1)**

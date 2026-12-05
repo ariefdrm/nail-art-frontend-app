@@ -61,5 +61,6 @@ test('S-01: book a slot, look it up with the code, cancel it', async ({ page, re
 
   await page.getByRole('button', { name: 'Batalkan pemesanan' }).click()
   await page.getByRole('button', { name: 'Batalkan pemesanan' }).last().click()
-  await expect(page.getByText('Dibatalkan')).toBeVisible()
+  // Exact: the "Pemesanan dibatalkan" toast would match too while it is on screen.
+  await expect(page.getByText('Dibatalkan', { exact: true })).toBeVisible()
 })

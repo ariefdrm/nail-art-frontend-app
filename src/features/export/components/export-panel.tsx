@@ -1,4 +1,4 @@
-import { Download, Info, Loader2, TriangleAlert } from 'lucide-react'
+import { Download, ExternalLink, Info, Loader2, TriangleAlert } from 'lucide-react'
 import { useState } from 'react'
 import { toast } from 'sonner'
 
@@ -6,7 +6,7 @@ import { FormField } from '@/components/common/form-field'
 import { NativeSelect } from '@/components/common/native-select'
 import { PageHeader } from '@/components/common/page-header'
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert'
-import { Button } from '@/components/ui/button'
+import { Button, buttonVariants } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { useExportCsvMutation } from '@/features/export/queries'
 import { errorMessage } from '@/lib/api/errors'
@@ -16,7 +16,11 @@ import type { BookingStatus } from '@/lib/api/types'
 
 const STATUSES = Object.keys(STATUS_LABEL) as BookingStatus[]
 
-export function ExportPanel() {
+type ExportPanelProps = {
+  analyticsUrl?: string
+}
+
+export function ExportPanel({ analyticsUrl }: ExportPanelProps) {
   const [from, setFrom] = useState('')
   const [to, setTo] = useState('')
   const [status, setStatus] = useState<BookingStatus | ''>('')
@@ -120,6 +124,27 @@ export function ExportPanel() {
           {exportCsv.isPending ? 'Menyiapkan berkas...' : 'Unduh CSV'}
         </Button>
       </form>
+
+      {analyticsUrl ? (
+        <section aria-labelledby="analytics-heading" className="space-y-3 border-t pt-6">
+          <h2 id="analytics-heading" className="font-medium">
+            Dasbor analitik
+          </h2>
+          <p className="text-sm text-muted-foreground">
+            Unduh CSV di atas, lalu unggah di dasbor analitik untuk melihat tren mingguan, jam
+            tersibuk, dan layanan terlaris.
+          </p>
+          <a
+            href={analyticsUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className={buttonVariants({ variant: 'outline' })}
+          >
+            <ExternalLink aria-hidden />
+            Buka dasbor analitik (tab baru)
+          </a>
+        </section>
+      ) : null}
     </div>
   )
 }

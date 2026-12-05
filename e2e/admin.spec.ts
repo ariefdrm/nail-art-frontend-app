@@ -1,9 +1,9 @@
 import { expect, test } from '@playwright/test'
 
+import { ADMIN_EMAIL as email, ADMIN_PASSWORD as password, signIn } from './support'
+
 // Needs a real owner or staff account, passed through the environment so it is never written down:
 //   E2E_ADMIN_EMAIL=... E2E_ADMIN_PASSWORD=... bun --bun run test:e2e
-const email = process.env.E2E_ADMIN_EMAIL
-const password = process.env.E2E_ADMIN_PASSWORD
 
 test.describe('admin', () => {
   test.skip(
@@ -23,11 +23,7 @@ test.describe('admin', () => {
     page,
     context,
   }) => {
-    await page.goto('/admin/login')
-    await page.getByLabel('Email').fill(email ?? '')
-    await page.getByLabel('Kata sandi', { exact: true }).fill(password ?? '')
-    await page.getByRole('button', { name: 'Masuk' }).click()
-    await expect(page.getByRole('heading', { name: 'Dashboard' })).toBeVisible()
+    await signIn(page)
 
     await page.reload()
     await expect(page.getByRole('heading', { name: 'Dashboard' })).toBeVisible()
@@ -43,11 +39,7 @@ test.describe('admin', () => {
   })
 
   test('the main admin pages open', async ({ page }) => {
-    await page.goto('/admin/login')
-    await page.getByLabel('Email').fill(email ?? '')
-    await page.getByLabel('Kata sandi', { exact: true }).fill(password ?? '')
-    await page.getByRole('button', { name: 'Masuk' }).click()
-    await expect(page.getByRole('heading', { name: 'Dashboard' })).toBeVisible()
+    await signIn(page)
 
     for (const [path, heading] of [
       ['/admin/reservasi', 'Reservasi'],
