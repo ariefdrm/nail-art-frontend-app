@@ -14,7 +14,7 @@ test.describe('admin', () => {
   test('S-11: a wrong password gets one generic answer', async ({ page }) => {
     await page.goto('/admin/login')
     await page.getByLabel('Email').fill(email ?? '')
-    await page.getByLabel('Kata sandi').fill('bukan-kata-sandi-yang-benar')
+    await page.getByLabel('Kata sandi', { exact: true }).fill('bukan-kata-sandi-yang-benar')
     await page.getByRole('button', { name: 'Masuk' }).click()
     await expect(page.getByText('Email atau kata sandi salah.')).toBeVisible()
   })
@@ -25,7 +25,7 @@ test.describe('admin', () => {
   }) => {
     await page.goto('/admin/login')
     await page.getByLabel('Email').fill(email ?? '')
-    await page.getByLabel('Kata sandi').fill(password ?? '')
+    await page.getByLabel('Kata sandi', { exact: true }).fill(password ?? '')
     await page.getByRole('button', { name: 'Masuk' }).click()
     await expect(page.getByRole('heading', { name: 'Dashboard' })).toBeVisible()
 
@@ -45,7 +45,7 @@ test.describe('admin', () => {
   test('the main admin pages open', async ({ page }) => {
     await page.goto('/admin/login')
     await page.getByLabel('Email').fill(email ?? '')
-    await page.getByLabel('Kata sandi').fill(password ?? '')
+    await page.getByLabel('Kata sandi', { exact: true }).fill(password ?? '')
     await page.getByRole('button', { name: 'Masuk' }).click()
     await expect(page.getByRole('heading', { name: 'Dashboard' })).toBeVisible()
 

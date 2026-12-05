@@ -27,8 +27,18 @@ test('the skip link is the first thing a keyboard reaches on the customer site',
   page,
 }) => {
   await page.goto('/')
+  const skipLink = page.getByRole('link', { name: 'Lewati ke konten' })
+  // The app renders in the browser (SPA): a Tab pressed before the first render reaches nothing.
+  await expect(skipLink).toBeAttached()
   await page.keyboard.press('Tab')
-  await expect(page.getByRole('link', { name: 'Lewati ke konten' })).toBeFocused()
+  await expect(skipLink).toBeFocused()
+})
+
+test('the assistant button can be pressed on the home page', async ({ page }) => {
+  // At phone width a card that overflowed sideways once let the page content cover this button.
+  await page.goto('/')
+  await page.getByRole('button', { name: 'Tanya asisten' }).click()
+  await expect(page.getByLabel('Pertanyaan Anda')).toBeVisible()
 })
 
 test('an unknown address explains itself', async ({ page }) => {
