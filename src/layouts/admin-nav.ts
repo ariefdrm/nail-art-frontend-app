@@ -4,6 +4,7 @@ import {
   CalendarDays,
   Download,
   LayoutDashboard,
+  MessageSquareText,
   Settings,
   Sparkles,
   Users,
@@ -20,6 +21,7 @@ export type AdminNavItem = {
     | '/admin/jadwal'
     | '/admin/notifikasi'
     | '/admin/ekspor'
+    | '/admin/chatbot'
     | '/admin/pengaturan'
   label: string
   icon: LucideIcon
@@ -42,5 +44,12 @@ export const ADMIN_NAV_ITEMS: readonly AdminNavItem[] = [
   { to: '/admin/jadwal', label: 'Jadwal', icon: CalendarClock, exact: false },
   { to: '/admin/notifikasi', label: 'Notifikasi', icon: Bell, exact: false, showsUnread: true },
   { to: '/admin/ekspor', label: 'Ekspor', icon: Download, exact: false, ownerOnly: true },
+  {
+    to: '/admin/chatbot',
+    label: 'Riwayat chatbot',
+    icon: MessageSquareText,
+    exact: false,
+    ownerOnly: true,
+  },
   { to: '/admin/pengaturan', label: 'Pengaturan', icon: Settings, exact: false },
 ]

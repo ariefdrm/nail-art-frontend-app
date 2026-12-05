@@ -356,6 +356,9 @@ export interface paths {
          *     source fallback berarti Gemini gagal dan jawaban berupa teks tetap per topik.
          *     503 CHATBOT_UNAVAILABLE bila layanan AI belum diatur, lambat (lebih dari AE_TIMEOUT_MS), atau mati; fitur lain tidak
          *     terpengaruh.
+         *     Setiap pertanyaan yang terjawab disimpan sebagai riwayat (tabel chat_logs: pertanyaan dengan nomor HP disamarkan,
+         *     jawaban, action, source, waktu respons). Pertanyaan yang ditolak (422) atau gagal (503) tidak disimpan. Gagal
+         *     menyimpan riwayat tidak mengubah jawaban.
          */
         post: {
             parameters: {
@@ -647,6 +650,62 @@ export interface paths {
                     };
                 };
                 401: components["responses"]["Unauthorized"];
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/admin/chatbot/logs": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Riwayat chatbot (khusus owner)
+         * @description Pertanyaan customer yang berhasil dijawab chatbot, terbaru dulu. Nomor HP di pertanyaan sudah disamarkan saat
+         *     disimpan. date_from/date_to (WIB, inklusif) menyaring berdasarkan created_at; date_from tidak boleh setelah
+         *     date_to (422). q mencari teks di pertanyaan dan jawaban (tidak peka huruf besar/kecil). Staff mendapat 403.
+         */
+        get: {
+            parameters: {
+                query?: {
+                    date_from?: string;
+                    date_to?: string;
+                    action?: "answer" | "book" | "lookup" | "greeting" | "contact" | "unsure";
+                    source?: "gemini" | "fallback";
+                    /** @description Cari di pertanyaan/jawaban */
+                    q?: string;
+                    page?: number;
+                    per_page?: number;
+                };
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data?: components["schemas"]["ChatLog"][];
+                            meta?: components["schemas"]["Pagination"];
+                        };
+                    };
+                };
+                401: components["responses"]["Unauthorized"];
+                403: components["responses"]["Forbidden"];
+                422: components["responses"]["ValidationError"];
             };
         };
         put?: never;
@@ -2015,6 +2074,27 @@ export interface components {
             action: "answer" | "book" | "lookup" | "greeting" | "contact" | "unsure";
             /** @enum {string} */
             source: "gemini" | "fallback";
+        };
+        ChatLog: {
+            /** Format: uuid */
+            id: string;
+            /**
+             * @description Pertanyaan customer; nomor HP diganti [nomor disamarkan]
+             * @example Jam buka hari Minggu?
+             */
+            question: string;
+            answer: string;
+            /** @enum {string} */
+            action: "answer" | "book" | "lookup" | "greeting" | "contact" | "unsure";
+            /** @enum {string} */
+            source: "gemini" | "fallback";
+            /** @description Lama layanan AI menjawab (milidetik) */
+            response_ms: number;
+            /**
+             * Format: date-time
+             * @example 2026-12-05T14:30:00+07:00
+             */
+            created_at: string;
         };
         BusinessHour: {
             /** @description 0 = Minggu ... 6 = Sabtu */
