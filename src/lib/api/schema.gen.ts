@@ -1547,6 +1547,56 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/admin/forecast/busy-days": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Prakiraan hari ramai (dari tim Data Science)
+         * @description Prakiraan jumlah reservasi per hari dan tingkatnya (busy, normal, quiet), untuk menandai hari ramai di kalender admin.
+         *     Angka berasal dari model Poisson tim Data Science yang dilatih pada **data dummy** yang disetujui owner; file hasilnya
+         *     dibaca backend, tidak dihitung ulang. Hanya tanggal yang ada di prakiraan yang dikembalikan, jadi rentang di luar
+         *     cakupan menghasilkan days kosong. source.trained_until adalah tanggal data terakhir yang dipakai model.
+         *     date_from/date_to inklusif; date_to tidak boleh sebelum date_from dan rentang maksimal 366 hari (422).
+         */
+        get: {
+            parameters: {
+                query: {
+                    date_from: string;
+                    date_to: string;
+                };
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data?: components["schemas"]["BusyDaysForecast"];
+                        };
+                    };
+                };
+                401: components["responses"]["Unauthorized"];
+                422: components["responses"]["ValidationError"];
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/admin/export/bookings.csv": {
         parameters: {
             query?: never;
@@ -2241,6 +2291,37 @@ export interface components {
             per_page?: number;
             total?: number;
             total_pages?: number;
+        };
+        BusyDaysForecast: {
+            source: {
+                /** @example poisson_dasar */
+                model: string;
+                /**
+                 * @description Jenis data pelatihan; dummy berarti bukan reservasi aplikasi
+                 * @example dummy_disetujui_owner
+                 */
+                data_type: string;
+                /**
+                 * Format: date
+                 * @example 2026-10-31
+                 */
+                trained_until: string;
+            };
+            days: components["schemas"]["ForecastDay"][];
+        };
+        ForecastDay: {
+            /**
+             * Format: date
+             * @example 2026-11-28
+             */
+            date: string;
+            /** @enum {string} */
+            level: "busy" | "normal" | "quiet";
+            /**
+             * @description Perkiraan jumlah reservasi pada hari itu
+             * @example 2.55
+             */
+            expected_bookings: number;
         };
         DashboardSummary: {
             period?: {

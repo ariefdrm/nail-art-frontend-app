@@ -240,3 +240,99 @@ describe('ReservationCalendar, month', () => {
     expect(onSearchChange).toHaveBeenCalledWith({ ...MONTH, id: undefined, tanggal: '2026-12-12' })
   })
 })
+
+function serveForecast(days: { date: string; level: string; expected_bookings: number }[]) {
+  server.use(
+    http.get(`${API}/admin/forecast/busy-days`, () =>
+      HttpResponse.json({
+        data: {
+          source: {
+            model: 'poisson_dasar',
+            data_type: 'dummy_disetujui_owner',
+            trained_until: '2026-10-31',
+          },
+          days,
+        },
+      }),
+    ),
+  )
+}
+
+describe('ReservationCalendar, forecast markers', () => {
+  it('marks busy and quiet days in the week with words, not only color, and says where they come from', async () => {
+    serve([])
+    serveForecast([
+      { date: '2026-11-14', level: 'busy', expected_bookings: 2.55 },
+      { date: '2026-11-10', level: 'quiet', expected_bookings: 0.4 },
+      { date: '2026-11-11', level: 'normal', expected_bookings: 1.2 },
+    ])
+    await renderWithRouter(<ReservationCalendar search={WEEK} onSearchChange={vi.fn()} />)
+
+    expect(await screen.findAllByText(/Prakiraan hari/, { selector: '.sr-only' })).toHaveLength(2)
+    expect(screen.getByText('Ramai')).toBeInTheDocument()
+    expect(screen.getByText('Sepi')).toBeInTheDocument()
+    // Normal days carry no marker.
+    expect(screen.getAllByText('Ramai')).toHaveLength(1)
+    expect(
+      screen.getByText(/prakiraan model Data Science, dilatih pada data dummy/),
+    ).toBeInTheDocument()
+    expect(screen.getByText(/sampai 31 Okt 2026/)).toBeInTheDocument()
+  })
+
+  it('asks for the same dates as the calendar shows', async () => {
+    serve([])
+    const seen: URLSearchParams[] = []
+    server.use(
+      http.get(`${API}/admin/forecast/busy-days`, ({ request }) => {
+        seen.push(new URL(request.url).searchParams)
+        return HttpResponse.json({
+          data: {
+            source: { model: 'm', data_type: 'dummy', trained_until: '2026-10-31' },
+            days: [],
+          },
+        })
+      }),
+    )
+    await renderWithRouter(<ReservationCalendar search={WEEK} onSearchChange={vi.fn()} />)
+
+    await screen.findByText('9 - 15 November 2026')
+    await vi.waitFor(() => expect(seen).toHaveLength(1))
+    expect(seen[0]?.get('date_from')).toBe('2026-11-09')
+    expect(seen[0]?.get('date_to')).toBe('2026-11-15')
+  })
+
+  it('marks days in the month view too', async () => {
+    serve([])
+    serveForecast([{ date: '2026-11-28', level: 'busy', expected_bookings: 2.55 }])
+    await renderWithRouter(
+      <ReservationCalendar
+        search={{ tampilan: 'kalender', skala: 'bulan', tanggal: '2026-11-12' }}
+        onSearchChange={vi.fn()}
+      />,
+    )
+
+    expect(await screen.findByText('Ramai')).toBeInTheDocument()
+  })
+
+  it('shows no marker and no note when the forecast does not cover the dates', async () => {
+    serve([])
+    await renderWithRouter(<ReservationCalendar search={WEEK} onSearchChange={vi.fn()} />)
+
+    await screen.findByText('Tidak ada reservasi pada minggu ini.')
+    expect(screen.queryByText('Ramai')).not.toBeInTheDocument()
+    expect(screen.queryByText(/prakiraan model Data Science/)).not.toBeInTheDocument()
+  })
+
+  it('still shows the reservations when the forecast fails', async () => {
+    serve([at('a', 'Siti Rahayu', '10T10:00', '10T11:30')])
+    server.use(
+      http.get(`${API}/admin/forecast/busy-days`, () =>
+        HttpResponse.json({ error: { code: 'INTERNAL_ERROR', message: 'x' } }, { status: 500 }),
+      ),
+    )
+    await renderWithRouter(<ReservationCalendar search={WEEK} onSearchChange={vi.fn()} />)
+
+    expect(await screen.findByRole('link', { name: /Siti Rahayu/ })).toBeInTheDocument()
+    expect(screen.queryByText('Ramai')).not.toBeInTheDocument()
+  })
+})

@@ -11,4 +11,17 @@ export const server = setupServer(
   http.get(`${API}/admin/notifications/unread-count`, () =>
     HttpResponse.json({ data: { unread: 0 } }),
   ),
+  // The reservation calendar asks for the forecast too; most tests do not care about it.
+  http.get(`${API}/admin/forecast/busy-days`, () =>
+    HttpResponse.json({
+      data: {
+        source: {
+          model: 'poisson_dasar',
+          data_type: 'dummy_disetujui_owner',
+          trained_until: '2026-10-31',
+        },
+        days: [],
+      },
+    }),
+  ),
 )

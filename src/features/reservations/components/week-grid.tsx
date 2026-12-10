@@ -2,18 +2,25 @@ import { gridHours, layoutDay } from '@/features/reservations/calendar-layout'
 import { formatDayKey, formatWeekdayShort, todayWib, toWibDateString } from '@/lib/format'
 import { cn } from '@/lib/utils'
 
+import { BusyDayMark } from './busy-day-mark'
 import { CalendarEvent } from './calendar-event'
 
 import type { ReservationSearch } from '@/features/reservations/search'
-import type { Booking } from '@/lib/api/types'
+import type { Booking, BusyLevel } from '@/lib/api/types'
 
 const COLUMNS = 'grid grid-cols-[3.5rem_repeat(7,minmax(0,1fr))]'
 const HOUR_ROW = 'h-16'
 
-type WeekGridProps = { days: string[]; bookings: Booking[]; search: ReservationSearch }
+type WeekGridProps = {
+  days: string[]
+  bookings: Booking[]
+  search: ReservationSearch
+  /** Forecast level per WIB day; days without one show no marker. */
+  busy?: ReadonlyMap<string, BusyLevel>
+}
 
 /** Monday to Sunday, one row per hour, each reservation a block as tall as its duration. */
-export function WeekGrid({ days, bookings, search }: WeekGridProps) {
+export function WeekGrid({ days, bookings, search, busy }: WeekGridProps) {
   const today = todayWib()
   const columns = days.map((day) => ({
     day,
@@ -40,6 +47,11 @@ export function WeekGrid({ days, bookings, search }: WeekGridProps) {
                 {Number(day.slice(8))}
               </span>
               {day === today ? <span className="sr-only"> (hari ini)</span> : null}
+              {busy?.get(day) ? (
+                <div className="mt-1 flex justify-center">
+                  <BusyDayMark level={busy.get(day) ?? 'normal'} />
+                </div>
+              ) : null}
             </div>
           ))}
         </div>

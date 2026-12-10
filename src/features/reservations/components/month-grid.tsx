@@ -5,17 +5,24 @@ import { isSameMonth, monthGrid } from '@/lib/calendar-days'
 import { formatDayKey, formatWeekdayShort, todayWib, toWibDateString } from '@/lib/format'
 import { cn } from '@/lib/utils'
 
+import { BusyDayMark } from './busy-day-mark'
 import { CalendarEvent } from './calendar-event'
 
 import type { ReservationSearch } from '@/features/reservations/search'
-import type { Booking } from '@/lib/api/types'
+import type { Booking, BusyLevel } from '@/lib/api/types'
 
 const MAX_LINES = 3
 
-type MonthGridProps = { anchor: string; bookings: Booking[]; search: ReservationSearch }
+type MonthGridProps = {
+  anchor: string
+  bookings: Booking[]
+  search: ReservationSearch
+  /** Forecast level per WIB day; days without one show no marker. */
+  busy?: ReadonlyMap<string, BusyLevel>
+}
 
 /** The month at a glance; a day opens its week, where the hours are visible. */
-export function MonthGrid({ anchor, bookings, search }: MonthGridProps) {
+export function MonthGrid({ anchor, bookings, search, busy }: MonthGridProps) {
   const today = todayWib()
   const weeks = monthGrid(anchor)
 
@@ -62,6 +69,12 @@ export function MonthGrid({ anchor, bookings, search }: MonthGridProps) {
                   >
                     {Number(day.slice(8))}
                   </Link>
+                  {busy?.get(day) ? (
+                    <BusyDayMark
+                      level={busy.get(day) ?? 'normal'}
+                      className="hidden sm:inline-flex"
+                    />
+                  ) : null}
                   {pending > 0 ? (
                     <span
                       role="img"

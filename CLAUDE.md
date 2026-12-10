@@ -156,23 +156,24 @@ Full detail is in `docs/API_GUIDE.md`, `docs/openapi.yaml` and the PRD; these ar
 
 Built in order on `test/ai-prototype`, **one module = one commit**. The user decides when to start each. Update the Status column in the same commit as the module.
 
-| #     | Scope                                                                                                                                          | Requirements | Status |
-| ----- | ---------------------------------------------------------------------------------------------------------------------------------------------- | ------------ | ------ |
-| FE-0  | Foundation: dependencies, design tokens, API client and types, auth core, app shells, test setup, `.env.example`                               | FE-17        | done   |
-| FE-1  | Public landing and service catalog                                                                                                             | FE-01, FE-02 | done   |
-| FE-2  | Booking wizard                                                                                                                                 | FE-03        | done   |
-| FE-3  | Booking status lookup and customer cancel                                                                                                      | FE-04        | done   |
-| FE-4  | Admin login, session, guard, shell                                                                                                             | FE-05        | done   |
-| FE-5  | Admin bookings: list, filters, detail, status, reschedule, notes, reminder link                                                                | FE-06, FE-07 | done   |
-| FE-6  | Admin manual booking                                                                                                                           | FE-08        | done   |
-| FE-7  | Admin catalog: services and artists                                                                                                            | FE-09, FE-10 | done   |
-| FE-8  | Admin schedule: business hours and blocked slots                                                                                               | FE-11, FE-12 | done   |
-| FE-9  | Dashboard and CSV export                                                                                                                       | FE-13, FE-14 | done   |
-| FE-10 | Notifications inbox and Web Push opt-in                                                                                                        | FE-15, FE-16 | done   |
-| FE-11 | Polish: empty/loading/error pass, accessibility pass, end-to-end smoke test, README                                                            | FE-18        | done   |
-| FE-12 | WhatsApp confirmation step before the booking ticket (`whatsapp_url`)                                                                          | FE-03        | done   |
-| FE-13 | Chatbot widget: floating "Tanya asisten" button on customer pages, `POST /chatbot` (`features/chatbot`)                                        | FE-19        | done   |
-| FE-14 | Chatbot history (owner only): `/admin/chatbot`, `GET /admin/chatbot/logs` with text, action, source and date filters (`features/chatbot-logs`) | (not in PRD) | done   |
+| #     | Scope                                                                                                                                                                                         | Requirements | Status |
+| ----- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------ | ------ |
+| FE-0  | Foundation: dependencies, design tokens, API client and types, auth core, app shells, test setup, `.env.example`                                                                              | FE-17        | done   |
+| FE-1  | Public landing and service catalog                                                                                                                                                            | FE-01, FE-02 | done   |
+| FE-2  | Booking wizard                                                                                                                                                                                | FE-03        | done   |
+| FE-3  | Booking status lookup and customer cancel                                                                                                                                                     | FE-04        | done   |
+| FE-4  | Admin login, session, guard, shell                                                                                                                                                            | FE-05        | done   |
+| FE-5  | Admin bookings: list, filters, detail, status, reschedule, notes, reminder link                                                                                                               | FE-06, FE-07 | done   |
+| FE-6  | Admin manual booking                                                                                                                                                                          | FE-08        | done   |
+| FE-7  | Admin catalog: services and artists                                                                                                                                                           | FE-09, FE-10 | done   |
+| FE-8  | Admin schedule: business hours and blocked slots                                                                                                                                              | FE-11, FE-12 | done   |
+| FE-9  | Dashboard and CSV export                                                                                                                                                                      | FE-13, FE-14 | done   |
+| FE-10 | Notifications inbox and Web Push opt-in                                                                                                                                                       | FE-15, FE-16 | done   |
+| FE-11 | Polish: empty/loading/error pass, accessibility pass, end-to-end smoke test, README                                                                                                           | FE-18        | done   |
+| FE-12 | WhatsApp confirmation step before the booking ticket (`whatsapp_url`)                                                                                                                         | FE-03        | done   |
+| FE-13 | Chatbot widget: floating "Tanya asisten" button on customer pages, `POST /chatbot` (`features/chatbot`)                                                                                       | FE-19        | done   |
+| FE-14 | Chatbot history (owner only): `/admin/chatbot`, `GET /admin/chatbot/logs` with text, action, source and date filters (`features/chatbot-logs`)                                                | (not in PRD) | done   |
+| FE-15 | Busy-day markers on the reservation calendar from `GET /admin/forecast/busy-days` (`features/forecast`, week and month views); the forecast is the data science team's, trained on dummy data | (not in PRD) | done   |
 
 ## Noted, not built yet
 
