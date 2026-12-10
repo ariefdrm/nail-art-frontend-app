@@ -36,3 +36,7 @@ export type ChatbotAnswer = Required<Schemas['ChatbotAnswer']>
 export type ChatLog = Required<Schemas['ChatLog']>
 export type ChatbotAction = ChatLog['action']
 export type ChatbotSource = ChatLog['source']
+/** `GET /admin/forecast/busy-days`: the data science team's daily forecast, with where its numbers come from. */
+export type BusyDaysForecast = Required<Schemas['BusyDaysForecast']>
+export type ForecastDay = Required<Schemas['ForecastDay']>
+export type BusyLevel = ForecastDay['level']

@@ -1,9 +1,16 @@
 import { ErrorState } from '@/components/common/error-state'
 import { Skeleton } from '@/components/ui/skeleton'
+import { useBusyDaysQuery } from '@/features/forecast/queries'
 import { useCalendarQuery } from '@/features/reservations/queries'
 import { calendarAnchor, calendarRange, calendarScale } from '@/features/reservations/search'
 import { addMonths, endOfWeek, startOfWeek, weekDays } from '@/lib/calendar-days'
-import { addDaysWib, formatDayRange, formatMonthYear, todayWib } from '@/lib/format'
+import {
+  addDaysWib,
+  formatDateShort,
+  formatDayRange,
+  formatMonthYear,
+  todayWib,
+} from '@/lib/format'
 import { cn } from '@/lib/utils'
 
 import { CalendarLegend } from './calendar-legend'
@@ -29,6 +36,11 @@ export function ReservationCalendar({ search, onSearchChange }: ReservationCalen
     artist_id: search.artist,
     q: search.q?.trim() || undefined,
   })
+
+  // The forecast is a bonus: while it loads, or if it fails, the calendar simply shows no markers.
+  const forecast = useBusyDaysQuery({ date_from: range.from, date_to: range.to }).data
+  const busy = new Map((forecast?.days ?? []).map((day) => [day.date, day.level]))
+  const marked = busy.size > 0
 
   const label =
     scale === 'minggu'
@@ -76,10 +88,17 @@ export function ReservationCalendar({ search, onSearchChange }: ReservationCalen
           ) : null}
           <CalendarLegend />
           {scale === 'minggu' ? (
-            <WeekGrid days={weekDays(anchor)} bookings={query.data} search={search} />
+            <WeekGrid days={weekDays(anchor)} bookings={query.data} search={search} busy={busy} />
           ) : (
-            <MonthGrid anchor={anchor} bookings={query.data} search={search} />
+            <MonthGrid anchor={anchor} bookings={query.data} search={search} busy={busy} />
           )}
+          {marked && forecast ? (
+            <p className="text-xs text-muted-foreground">
+              Penanda Ramai dan Sepi adalah prakiraan model Data Science, dilatih pada data dummy
+              sampai {formatDateShort(forecast.source.trained_until)}. Bukan jumlah reservasi
+              sebenarnya.
+            </p>
+          ) : null}
         </div>
       ) : null}
     </div>
