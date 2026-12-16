@@ -7,22 +7,35 @@ import { cn } from '@/lib/utils'
 
 import { BusyDayMark } from './busy-day-mark'
 import { CalendarEvent } from './calendar-event'
+import { ForecastMark } from './forecast-mark'
 
 import type { ReservationSearch } from '@/features/reservations/search'
-import type { Booking, BusyLevel } from '@/lib/api/types'
+import type { Booking, BusyDay } from '@/lib/api/types'
 
 const MAX_LINES = 3
+
+/** The forecast only matters for days still to come, and only where the real bookings do not already say busy. */
+export function forecastLevel(
+  entry: BusyDay | undefined,
+  day: string,
+  today: string,
+): 'busy' | 'quiet' | null {
+  if (!entry || entry.busy || day < today) return null
+  return entry.forecast_level === 'busy' || entry.forecast_level === 'quiet'
+    ? entry.forecast_level
+    : null
+}
 
 type MonthGridProps = {
   anchor: string
   bookings: Booking[]
   search: ReservationSearch
-  /** Forecast level per WIB day; days without one show no marker. */
-  busy?: ReadonlyMap<string, BusyLevel>
+  /** Real load and forecast per WIB day; days without an entry show no marker. */
+  load?: ReadonlyMap<string, BusyDay>
 }
 
 /** The month at a glance; a day opens its week, where the hours are visible. */
-export function MonthGrid({ anchor, bookings, search, busy }: MonthGridProps) {
+export function MonthGrid({ anchor, bookings, search, load }: MonthGridProps) {
   const today = todayWib()
   const weeks = monthGrid(anchor)
 
@@ -69,9 +82,9 @@ export function MonthGrid({ anchor, bookings, search, busy }: MonthGridProps) {
                   >
                     {Number(day.slice(8))}
                   </Link>
-                  {busy?.get(day) ? (
+                  {load?.get(day)?.busy ? (
                     <BusyDayMark
-                      level={busy.get(day) ?? 'normal'}
+                      booked={load.get(day)?.booked ?? 0}
                       className="hidden sm:inline-flex"
                     />
                   ) : null}
@@ -86,6 +99,12 @@ export function MonthGrid({ anchor, bookings, search, busy }: MonthGridProps) {
                     </span>
                   ) : null}
                 </div>
+                {forecastLevel(load?.get(day), day, today) ? (
+                  <ForecastMark
+                    level={forecastLevel(load?.get(day), day, today) ?? 'busy'}
+                    className="hidden sm:inline-flex"
+                  />
+                ) : null}
                 {items.length > 0 ? (
                   <span className="block text-xs font-medium tabular-nums sm:hidden">
                     {items.length}

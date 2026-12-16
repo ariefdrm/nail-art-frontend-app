@@ -36,7 +36,15 @@ export type ChatbotAnswer = Required<Schemas['ChatbotAnswer']>
 export type ChatLog = Required<Schemas['ChatLog']>
 export type ChatbotAction = ChatLog['action']
 export type ChatbotSource = ChatLog['source']
-/** `GET /admin/forecast/busy-days`: the data science team's daily forecast, with where its numbers come from. */
-export type BusyDaysForecast = Required<Schemas['BusyDaysForecast']>
-export type ForecastDay = Required<Schemas['ForecastDay']>
-export type BusyLevel = ForecastDay['level']
+/** `GET /admin/forecast/busy-days`: real bookings per day next to the data science forecast. */
+export type BusyDaysForecast = Omit<Required<Schemas['BusyDaysForecast']>, 'days'> & {
+  days: BusyDay[]
+}
+/** One day: the real number of bookings and whether that makes it busy, plus the forecast, kept apart. */
+export type BusyDay = Schemas['BusyDay'] & {
+  date: string
+  booked: number
+  busy: boolean
+  forecast_level: 'busy' | 'normal' | 'quiet' | null
+  expected_bookings: number | null
+}
