@@ -39,8 +39,15 @@ export function ReservationCalendar({ search, onSearchChange }: ReservationCalen
 
   // The forecast is a bonus: while it loads, or if it fails, the calendar simply shows no markers.
   const forecast = useBusyDaysQuery({ date_from: range.from, date_to: range.to }).data
-  const busy = new Map((forecast?.days ?? []).map((day) => [day.date, day.level]))
-  const marked = busy.size > 0
+  const load = new Map((forecast?.days ?? []).map((day) => [day.date, day]))
+  const today = todayWib()
+  const hasBusy = (forecast?.days ?? []).some((day) => day.busy)
+  const hasForecast = (forecast?.days ?? []).some(
+    (day) =>
+      !day.busy &&
+      day.date >= today &&
+      (day.forecast_level === 'busy' || day.forecast_level === 'quiet'),
+  )
 
   const label =
     scale === 'minggu'
@@ -88,16 +95,26 @@ export function ReservationCalendar({ search, onSearchChange }: ReservationCalen
           ) : null}
           <CalendarLegend />
           {scale === 'minggu' ? (
-            <WeekGrid days={weekDays(anchor)} bookings={query.data} search={search} busy={busy} />
+            <WeekGrid days={weekDays(anchor)} bookings={query.data} search={search} load={load} />
           ) : (
-            <MonthGrid anchor={anchor} bookings={query.data} search={search} busy={busy} />
+            <MonthGrid anchor={anchor} bookings={query.data} search={search} load={load} />
           )}
-          {marked && forecast ? (
-            <p className="text-xs text-muted-foreground">
-              Penanda Ramai dan Sepi adalah prakiraan model Data Science, dilatih pada data dummy
-              sampai {formatDateShort(forecast.source.trained_until)}. Bukan jumlah reservasi
-              sebenarnya.
-            </p>
+          {forecast && (hasBusy || hasForecast) ? (
+            <div className="space-y-1 text-xs text-muted-foreground">
+              {hasBusy ? (
+                <p>
+                  <strong className="font-semibold text-foreground">Ramai</strong>:{' '}
+                  {forecast.busy_min_bookings} reservasi atau lebih pada hari itu (data nyata).
+                </p>
+              ) : null}
+              {hasForecast ? (
+                <p>
+                  <em>Prakiraan</em>: tebakan model Data Science dari pola hari dalam seminggu,
+                  dilatih pada data dummy sampai {formatDateShort(forecast.source.trained_until)}.
+                  Bukan jumlah reservasi sebenarnya.
+                </p>
+              ) : null}
+            </div>
           ) : null}
         </div>
       ) : null}

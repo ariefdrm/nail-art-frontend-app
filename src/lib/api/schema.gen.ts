@@ -1555,12 +1555,15 @@ export interface paths {
             cookie?: never;
         };
         /**
-         * Prakiraan hari ramai (dari tim Data Science)
-         * @description Prakiraan jumlah reservasi per hari dan tingkatnya (busy, normal, quiet), untuk menandai hari ramai di kalender admin.
-         *     Angka berasal dari model Poisson tim Data Science yang dilatih pada **data dummy** yang disetujui owner; file hasilnya
-         *     dibaca backend, tidak dihitung ulang. Hanya tanggal yang ada di prakiraan yang dikembalikan, jadi rentang di luar
-         *     cakupan menghasilkan days kosong. source.trained_until adalah tanggal data terakhir yang dipakai model.
-         *     date_from/date_to inklusif; date_to tidak boleh sebelum date_from dan rentang maksimal 366 hari (422).
+         * Hari ramai di kalender (reservasi nyata dan prakiraan Data Science)
+         * @description Dua hal yang sengaja dipisah, per hari WIB dalam rentang (date_from/date_to inklusif):
+         *     - **booked / busy**: data nyata. booked = jumlah reservasi yang memakai waktu pada hari itu (pending, confirmed,
+         *       completed; cancelled dan no_show tidak dihitung). busy = true bila booked mencapai busy_min_bookings (3, dari
+         *       ambang tim Data Science: hari ramai bila lebih dari 2 reservasi).
+         *     - **forecast_level / expected_bookings**: tebakan model Poisson tim Data Science dari pola hari dalam seminggu,
+         *       dilatih pada **data dummy**; null bila prakiraan tidak mencakup hari itu. Bukan jumlah reservasi sebenarnya.
+         *     Hari muncul bila punya reservasi atau prakiraan. source.trained_until adalah tanggal data terakhir yang dipakai model.
+         *     date_to tidak boleh sebelum date_from dan rentang maksimal 366 hari (422).
          */
         get: {
             parameters: {
@@ -2293,6 +2296,7 @@ export interface components {
             total_pages?: number;
         };
         BusyDaysForecast: {
+            /** @description Dari mana prakiraan (bukan jumlah reservasi) berasal */
             source: {
                 /** @example poisson_dasar */
                 model: string;
@@ -2307,21 +2311,36 @@ export interface components {
                  */
                 trained_until: string;
             };
-            days: components["schemas"]["ForecastDay"][];
+            /**
+             * @description Jumlah reservasi per hari yang membuat hari itu ramai
+             * @example 3
+             */
+            busy_min_bookings: number;
+            days: components["schemas"]["BusyDay"][];
         };
-        ForecastDay: {
+        BusyDay: {
             /**
              * Format: date
-             * @example 2026-11-28
+             * @example 2026-12-26
              */
             date: string;
-            /** @enum {string} */
-            level: "busy" | "normal" | "quiet";
             /**
-             * @description Perkiraan jumlah reservasi pada hari itu
+             * @description Reservasi nyata yang memakai waktu pada hari itu
+             * @example 3
+             */
+            booked: number;
+            /** @description true bila booked mencapai busy_min_bookings */
+            busy: boolean;
+            /**
+             * @description Prakiraan model Data Science; null bila di luar cakupan
+             * @enum {string|null}
+             */
+            forecast_level: "busy" | "normal" | "quiet" | null;
+            /**
+             * @description Perkiraan jumlah reservasi menurut model
              * @example 2.55
              */
-            expected_bookings: number;
+            expected_bookings: number | null;
         };
         DashboardSummary: {
             period?: {

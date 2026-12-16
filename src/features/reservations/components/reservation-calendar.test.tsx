@@ -241,7 +241,15 @@ describe('ReservationCalendar, month', () => {
   })
 })
 
-function serveForecast(days: { date: string; level: string; expected_bookings: number }[]) {
+type LoadDay = {
+  date: string
+  booked?: number
+  busy?: boolean
+  forecast_level?: 'busy' | 'normal' | 'quiet' | null
+  expected_bookings?: number | null
+}
+
+function serveLoad(days: LoadDay[]) {
   server.use(
     http.get(`${API}/admin/forecast/busy-days`, () =>
       HttpResponse.json({
@@ -251,32 +259,81 @@ function serveForecast(days: { date: string; level: string; expected_bookings: n
             data_type: 'dummy_disetujui_owner',
             trained_until: '2026-10-31',
           },
-          days,
+          busy_min_bookings: 3,
+          days: days.map((day) => ({
+            booked: 0,
+            busy: false,
+            forecast_level: null,
+            expected_bookings: null,
+            ...day,
+          })),
         },
       }),
     ),
   )
 }
 
-describe('ReservationCalendar, forecast markers', () => {
-  it('marks busy and quiet days in the week with words, not only color, and says where they come from', async () => {
-    serve([])
-    serveForecast([
-      { date: '2026-11-14', level: 'busy', expected_bookings: 2.55 },
-      { date: '2026-11-10', level: 'quiet', expected_bookings: 0.4 },
-      { date: '2026-11-11', level: 'normal', expected_bookings: 1.2 },
-    ])
-    await renderWithRouter(<ReservationCalendar search={WEEK} onSearchChange={vi.fn()} />)
+// A week well in the future, so "forecast only for days still to come" holds whatever today is.
+const FUTURE: ReservationSearch = { tampilan: 'kalender', tanggal: '2027-03-10' }
 
-    expect(await screen.findAllByText(/Prakiraan hari/, { selector: '.sr-only' })).toHaveLength(2)
-    expect(screen.getByText('Ramai')).toBeInTheDocument()
-    expect(screen.getByText('Sepi')).toBeInTheDocument()
-    // Normal days carry no marker.
-    expect(screen.getAllByText('Ramai')).toHaveLength(1)
+describe('ReservationCalendar, busy days', () => {
+  it('marks a day Ramai with its count when real bookings reach the threshold', async () => {
+    serve([])
+    serveLoad([{ date: '2027-03-11', booked: 3, busy: true, forecast_level: 'normal' }])
+    await renderWithRouter(<ReservationCalendar search={FUTURE} onSearchChange={vi.fn()} />)
+
+    expect(await screen.findByText(': 3 reservasi', { selector: '.sr-only' })).toBeInTheDocument()
     expect(
-      screen.getByText(/prakiraan model Data Science, dilatih pada data dummy/),
+      screen.getByText(/3 reservasi atau lebih pada hari itu \(data nyata\)/),
     ).toBeInTheDocument()
-    expect(screen.getByText(/sampai 31 Okt 2026/)).toBeInTheDocument()
+    expect(screen.queryByText(/Prakiraan ramai/)).not.toBeInTheDocument()
+  })
+
+  it('shows a forecast busy day as a separate, worded forecast, never as Ramai', async () => {
+    serve([])
+    serveLoad([{ date: '2027-03-13', forecast_level: 'busy', expected_bookings: 2.55 }])
+    await renderWithRouter(<ReservationCalendar search={FUTURE} onSearchChange={vi.fn()} />)
+
+    expect(await screen.findByText('Prakiraan ramai')).toBeInTheDocument()
+    expect(screen.queryByText('Ramai', { selector: 'strong' })).not.toBeInTheDocument()
+    expect(screen.getByText(/dilatih pada data dummy sampai 31 Okt 2026/)).toBeInTheDocument()
+    expect(screen.getByText(/Bukan jumlah reservasi sebenarnya/)).toBeInTheDocument()
+  })
+
+  it('shows only Ramai, not a forecast, on a day that is already busy', async () => {
+    serve([])
+    serveLoad([{ date: '2027-03-13', booked: 4, busy: true, forecast_level: 'busy' }])
+    await renderWithRouter(<ReservationCalendar search={FUTURE} onSearchChange={vi.fn()} />)
+
+    expect(await screen.findByText(': 4 reservasi', { selector: '.sr-only' })).toBeInTheDocument()
+    expect(screen.queryByText('Prakiraan ramai')).not.toBeInTheDocument()
+  })
+
+  it('does not show a forecast for a day that is already over', async () => {
+    serve([])
+    serveLoad([{ date: '2026-11-14', forecast_level: 'busy' }])
+    await renderWithRouter(
+      <ReservationCalendar
+        search={{ tampilan: 'kalender', tanggal: '2026-11-12' }}
+        onSearchChange={vi.fn()}
+      />,
+    )
+
+    await screen.findByText('Tidak ada reservasi pada minggu ini.')
+    expect(screen.queryByText('Prakiraan ramai')).not.toBeInTheDocument()
+  })
+
+  it('still marks a past day Ramai from its real bookings', async () => {
+    serve([])
+    serveLoad([{ date: '2026-11-14', booked: 5, busy: true }])
+    await renderWithRouter(
+      <ReservationCalendar
+        search={{ tampilan: 'kalender', tanggal: '2026-11-12' }}
+        onSearchChange={vi.fn()}
+      />,
+    )
+
+    expect(await screen.findByText(': 5 reservasi', { selector: '.sr-only' })).toBeInTheDocument()
   })
 
   it('asks for the same dates as the calendar shows', async () => {
@@ -288,6 +345,7 @@ describe('ReservationCalendar, forecast markers', () => {
         return HttpResponse.json({
           data: {
             source: { model: 'm', data_type: 'dummy', trained_until: '2026-10-31' },
+            busy_min_bookings: 3,
             days: [],
           },
         })
@@ -303,24 +361,28 @@ describe('ReservationCalendar, forecast markers', () => {
 
   it('marks days in the month view too', async () => {
     serve([])
-    serveForecast([{ date: '2026-11-28', level: 'busy', expected_bookings: 2.55 }])
+    serveLoad([
+      { date: '2027-03-11', booked: 3, busy: true },
+      { date: '2027-03-13', forecast_level: 'busy' },
+    ])
     await renderWithRouter(
       <ReservationCalendar
-        search={{ tampilan: 'kalender', skala: 'bulan', tanggal: '2026-11-12' }}
+        search={{ tampilan: 'kalender', skala: 'bulan', tanggal: '2027-03-10' }}
         onSearchChange={vi.fn()}
       />,
     )
 
-    expect(await screen.findByText('Ramai')).toBeInTheDocument()
+    expect(await screen.findByText(': 3 reservasi', { selector: '.sr-only' })).toBeInTheDocument()
+    expect(screen.getByText('Prakiraan ramai')).toBeInTheDocument()
   })
 
-  it('shows no marker and no note when the forecast does not cover the dates', async () => {
+  it('shows no marker and no note when there is nothing to say', async () => {
     serve([])
-    await renderWithRouter(<ReservationCalendar search={WEEK} onSearchChange={vi.fn()} />)
+    await renderWithRouter(<ReservationCalendar search={FUTURE} onSearchChange={vi.fn()} />)
 
     await screen.findByText('Tidak ada reservasi pada minggu ini.')
-    expect(screen.queryByText('Ramai')).not.toBeInTheDocument()
-    expect(screen.queryByText(/prakiraan model Data Science/)).not.toBeInTheDocument()
+    expect(screen.queryByText(/Prakiraan/)).not.toBeInTheDocument()
+    expect(screen.queryByText(/data nyata/)).not.toBeInTheDocument()
   })
 
   it('still shows the reservations when the forecast fails', async () => {
@@ -333,6 +395,6 @@ describe('ReservationCalendar, forecast markers', () => {
     await renderWithRouter(<ReservationCalendar search={WEEK} onSearchChange={vi.fn()} />)
 
     expect(await screen.findByRole('link', { name: /Siti Rahayu/ })).toBeInTheDocument()
-    expect(screen.queryByText('Ramai')).not.toBeInTheDocument()
+    expect(screen.queryByText(/Prakiraan/)).not.toBeInTheDocument()
   })
 })
