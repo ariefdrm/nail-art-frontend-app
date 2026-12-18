@@ -1,0 +1,26 @@
+{
+  "id": "/",
+  "name": "The Nail Palace",
+  "short_name": "Nail Palace",
+  "description": "Reservasi nail art online di The Nail Palace, Jambi.",
+  "lang": "id",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#faf7f7",
+  "theme_color": "#4a1521",
+  "icons": [
+    { "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    {
+      "src": "/icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    { "name": "Pesan sekarang", "url": "/pesan" },
+    { "name": "Cek booking", "url": "/cek-booking" }
+  ]
+}

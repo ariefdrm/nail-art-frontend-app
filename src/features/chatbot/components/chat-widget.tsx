@@ -18,12 +18,12 @@ export function ChatWidget() {
       <Button
         type="button"
         size="lg"
-        className="fixed right-4 bottom-4 z-40 rounded-full border"
+        className="fixed right-4 bottom-[max(1rem,env(safe-area-inset-bottom))] z-40 size-12 rounded-full border p-0 sm:h-10 sm:w-auto sm:px-4"
         onClick={() => setOpen(true)}
         aria-haspopup="dialog"
       >
         <MessageCircle aria-hidden="true" />
-        Tanya asisten
+        <span className="sr-only sm:not-sr-only">Tanya asisten</span>
       </Button>
       <Sheet open={open} onOpenChange={setOpen}>
         <SheetContent side="right" className="w-full p-0 sm:max-w-md">

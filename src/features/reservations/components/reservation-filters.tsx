@@ -113,7 +113,7 @@ export function ReservationFilters({ search, artists, onChange }: ReservationFil
             <Input
               type="date"
               aria-label="Dari tanggal"
-              className="h-9"
+              className="h-9 max-w-full min-w-0"
               value={search.dari ?? ''}
               onChange={(event) => {
                 const dari = event.target.value || undefined
@@ -127,7 +127,7 @@ export function ReservationFilters({ search, artists, onChange }: ReservationFil
             <Input
               type="date"
               aria-label="Sampai tanggal"
-              className="h-9"
+              className="h-9 max-w-full min-w-0"
               value={search.sampai ?? ''}
               onChange={(event) => {
                 const sampai = event.target.value || undefined
