@@ -175,9 +175,9 @@ Built in order on `test/ai-prototype`, **one module = one commit**. The user dec
 | FE-14 | Chatbot history (owner only): `/admin/chatbot`, `GET /admin/chatbot/logs` with text, action, source and date filters (`features/chatbot-logs`)                                                                                                                                                                                                 | (not in PRD) | done   |
 | FE-15 | Busy days on the reservation calendar from `GET /admin/forecast/busy-days` (`features/forecast`, week and month views): **Ramai** from the real bookings (3 or more, with the count), and the data science forecast as a separate dashed "Prakiraan ramai/sepi" for days still to come; the forecast is a guess from the weekday on dummy data | (not in PRD) | done   |
 
-## Noted, not built yet
+## PWA (light)
 
-- **PWA.** The app is not a PWA: no web app manifest, no install icons, no offline cache. `public/sw.js` only handles Web Push. If it is asked for, keep it light: manifest and icons, a simple offline page, **no caching of API data** (stale free slots would mislead), and extend the existing `sw.js` so push keeps working. The course checklist does not require it.
+The app is installable: `public/manifest.webmanifest`, icons in `public/icons/` (192, 512, maskable, Apple touch icon), head tags in `src/routes/__root.tsx`, and `PwaRegister` (production only) registers `public/sw.js`. The worker handles Web Push **and** shows `public/offline.html` when a page navigation fails offline. It never caches API data or assets (stale free slots would mislead), so keep it that way. There is no offline mode beyond that page. Bump `SHELL_CACHE` in `sw.js` when `offline.html` changes.
 
 ## Mockup
 

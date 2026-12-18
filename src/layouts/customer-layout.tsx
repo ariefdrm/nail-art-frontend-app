@@ -10,7 +10,7 @@ export function CustomerLayout({ children }: CustomerLayoutProps) {
   return (
     <div className="flex min-h-screen flex-col">
       <CustomerHeader />
-      <main id={MAIN_ID} tabIndex={-1} className={`${CONTAINER} flex-1 outline-none`}>
+      <main id={MAIN_ID} tabIndex={-1} className={`${CONTAINER} flex-1 pb-20 outline-none sm:pb-0`}>
         {children}
       </main>
       <CustomerFooter />

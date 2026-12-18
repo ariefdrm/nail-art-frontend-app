@@ -1,8 +1,48 @@
-// Service worker for Web Push (PRD FE-16). Plain JavaScript on purpose: it is served as-is from
-// the site root and runs outside the app bundle.
+// Service worker for Web Push (PRD FE-16) and a small offline page for the installed app.
+// Plain JavaScript on purpose: it is served as-is from the site root and runs outside the app
+// bundle.
+//
+// Caching is deliberately minimal: only /offline.html is stored, and it is shown only when a page
+// navigation fails because the device is offline. API responses and slot data are never cached,
+// because a stale list of free slots would mislead customers.
 //
 // The push payload is { notification_id, booking_id, type, title, body }. The text comes from the
 // API, which keeps personal data (phone numbers, full names) out of it.
+
+const SHELL_CACHE = 'np-shell-v1'
+const OFFLINE_URL = '/offline.html'
+
+self.addEventListener('install', (event) => {
+  event.waitUntil(
+    caches
+      .open(SHELL_CACHE)
+      .then((cache) => cache.add(OFFLINE_URL))
+      .then(() => self.skipWaiting()),
+  )
+})
+
+self.addEventListener('activate', (event) => {
+  event.waitUntil(
+    caches
+      .keys()
+      .then((names) =>
+        Promise.all(
+          names.filter((name) => name !== SHELL_CACHE).map((name) => caches.delete(name)),
+        ),
+      )
+      .then(() => self.clients.claim()),
+  )
+})
+
+self.addEventListener('fetch', (event) => {
+  // Page loads only. Everything else (API, assets) goes straight to the network.
+  if (event.request.mode !== 'navigate') return
+  event.respondWith(
+    fetch(event.request).catch(() =>
+      caches.match(OFFLINE_URL).then((cached) => cached || Response.error()),
+    ),
+  )
+})
 
 self.addEventListener('push', (event) => {
   let payload = {}
